@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="900" y2="1100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#420D1C"/>
+      <stop offset="52%" stop-color="#8E303D"/>
+      <stop offset="100%" stop-color="#420D1C"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#F7E3B5" stop-opacity="0.38"/>
+      <stop offset="65%" stop-color="#EBC1B7" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#420D1C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#bg)"/>
+  <rect width="900" height="1100" fill="url(#halo)"/>
+  <rect x="44" y="44" width="812" height="1012" rx="406" stroke="#F7E3B5" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="64" y="64" width="772" height="972" rx="386" stroke="#EBC1B7" stroke-opacity="0.35" stroke-width="1"/>
+  <!-- Couronne florale stylisée -->
+  <g opacity="0.85">
+    <path d="M250 250 C310 175, 400 140, 450 140 C500 140, 590 175, 650 250" stroke="#626B35" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="320" cy="188" r="16" fill="#EBC1B7"/>
+    <circle cx="385" cy="155" r="20" fill="#F7E3B5"/>
+    <circle cx="450" cy="142" r="22" fill="#EBC1B7"/>
+    <circle cx="515" cy="155" r="20" fill="#F7E3B5"/>
+    <circle cx="580" cy="188" r="16" fill="#EBC1B7"/>
+    <ellipse cx="290" cy="212" rx="18" ry="8" transform="rotate(-35 290 212)" fill="#626B35"/>
+    <ellipse cx="610" cy="212" rx="18" ry="8" transform="rotate(35 610 212)" fill="#626B35"/>
+  </g>
+  <!-- Deux anneaux entrelacés -->
+  <circle cx="410" cy="520" r="105" stroke="#F7E3B5" stroke-width="10" fill="none"/>
+  <circle cx="490" cy="520" r="105" stroke="#EBC1B7" stroke-width="10" fill="none"/>
+  <!-- Monogramme central -->
+  <text x="450" y="750" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="44" fill="#F7E3B5" letter-spacing="4">Wedding Elegance</text>
+  <text x="450" y="810" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#EBC1B7" letter-spacing="6">DEUX CŒURS, UNE HISTOIRE, UNE ÉTERNITÉ</text>
+  <g opacity="0.75">
+    <path d="M270 890 C340 940, 410 960, 450 960 C490 960, 560 940, 630 890" stroke="#626B35" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="450" cy="960" r="12" fill="#F7E3B5"/>
+  </g>
+</svg>

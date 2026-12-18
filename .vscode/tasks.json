@@ -1,0 +1,31 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Démarrer le site Wedding Elegance",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Démarrer Next.js avec Node Cursor",
+			"type": "shell",
+			"command": "C:\\Users\\dell\\AppData\\Local\\Programs\\cursor\\resources\\app\\resources\\helpers\\node.exe",
+			"args": [
+				"C:\\xampp\\htdocs\\herve\\node_modules\\next\\dist\\bin\\next",
+				"dev",
+				"--hostname",
+				"127.0.0.1"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
