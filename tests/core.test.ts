@@ -43,10 +43,10 @@ describe("Générateur de calendrier ICS", () => {
   it("génère un fichier ICS contenant les trois cérémonies", () => {
     const ics = generateWeddingIcsContent(
       FALLBACK_WEDDING_SETTINGS,
-     La Shekinah Events
+      FALLBACK_EVENTS
     );
     expect(ics).toContain("BEGIN:VCALENDAR");
-    expect(icwww.google.com/maps/place/La+Shekinah+Events/@-11.6411655,27.4236645,17z
+    expect(ics).toContain("Mariage Civil");
     expect(ics).toContain("Mariage Religieux");
     expect(ics).toContain("Soirée de Mariage");
     expect(ics).toContain("END:VCALENDAR");
