@@ -10,8 +10,7 @@ export const COUPLE_PHOTO_URLS = [
 
 export const DEFAULT_COUPLE_PHOTO = COUPLE_PHOTO_URLS[0];
 export const BRIDE_CEREMONY_PHOTO = "/images/couple/hero.jpg";
-export const CIVIL_CEREMONY_PHOTO =
-  "/api/couple-photos?file=INITIAL%2FTHEME%20CIVIL.jpeg";
+export const CIVIL_CEREMONY_PHOTO = "/images/couple/theme-civil.jpeg";
 export const EVENING_CEREMONY_PHOTO = "/images/couple/evening-red-dress.jpeg";
 
 const SOLO_PHOTO_PATHS = [

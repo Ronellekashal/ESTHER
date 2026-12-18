@@ -157,6 +157,11 @@ export function ProgramView({ settings, events }: ProgramViewProps) {
               transition={{ delay: 0.1 }}
               className="rounded-3xl bg-[#F9FAF4] border-2 border-[#626B35]/35 p-7 sm:p-10 shadow-sm"
             >
+              <img
+                src="/images/couple/story-6.jpg"
+                alt="Hervé et Esther en tenues blanches pour le mariage religieux"
+                className="mb-8 h-56 w-full rounded-2xl bg-[#FFFBF7] object-contain object-top sm:h-72"
+              />
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div className="space-y-3 max-w-2xl">
                   <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#626B35]/15 text-[#626B35] text-xs font-semibold uppercase tracking-widest">

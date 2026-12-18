@@ -212,7 +212,7 @@ export function HomeHero({ settings, events, guestToken }: HomeHeroProps) {
                 <img
                   src={COUPLE_PHOTO_URLS[0]}
                   alt="Hervé et Esther pour le mariage civil"
-                  className="h-56 w-full object-contain object-top bg-[#09090B]"
+                  className="h-56 w-full object-contain object-top bg-[#FFFBF7]"
                 />
                 <div className="p-7">
                   <span className="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-[#EBC1B7]/60 text-[#420D1C]">
@@ -250,9 +250,9 @@ export function HomeHero({ settings, events, guestToken }: HomeHeroProps) {
                 whileHover={{ y: -4 }}
                 className="rounded-3xl p-7 border border-[#626B35]/30 bg-gradient-to-br from-white to-[#F9FAF4] shadow-sm flex flex-col justify-between"
               >
-                <div className="-mx-7 -mt-7 mb-6 overflow-hidden rounded-t-3xl bg-[#09090B]">
+                <div className="-mx-7 -mt-7 mb-6 overflow-hidden rounded-t-3xl bg-[#F9FAF4]">
                   <img
-                    src="/api/couple-photos?name=NOC0062Esther3.jpg"
+                    src="/images/couple/story-6.jpg"
                     alt="Hervé et Esther dans une pose romantique en tenues blanches"
                     loading="lazy"
                     className="h-56 w-full object-contain"
@@ -294,7 +294,7 @@ export function HomeHero({ settings, events, guestToken }: HomeHeroProps) {
                 <img
                   src={EVENING_CEREMONY_PHOTO}
                   alt="Hervé en tenue noire et Esther en robe rouge pour la soirée"
-                  className="h-56 w-full object-contain object-top bg-[#09090B]"
+                  className="h-56 w-full object-contain object-top bg-[#420D1C]"
                 />
                 <div className="p-7">
                   <span className="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-white/10 text-zinc-200 border border-white/20">
