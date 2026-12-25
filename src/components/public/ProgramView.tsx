@@ -74,11 +74,18 @@ export function ProgramView({ settings, events }: ProgramViewProps) {
               animate={{ opacity: 1, y: 0 }}
               className="rounded-3xl bg-white border-2 border-[#EBC1B7] p-7 sm:p-10 shadow-sm relative overflow-hidden"
             >
-              <img
-                src={CIVIL_CEREMONY_PHOTO}
-                alt="Décoration et palette de couleurs du thème du mariage civil"
-                className="mb-8 h-56 w-full rounded-2xl bg-zinc-100 object-contain object-top sm:h-72"
-              />
+              <div className="mb-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <img
+                  src="/images/couple/theme-civil-1.jpg"
+                  alt="Thème vestimentaire Mariage Civil — Tenues Femmes & Hommes"
+                  className="h-64 sm:h-72 w-full rounded-2xl bg-[#FFFBF7] object-contain"
+                />
+                <img
+                  src="/images/couple/theme-civil-2.jpg"
+                  alt="Thème vestimentaire Mariage Civil — Costumes"
+                  className="h-64 sm:h-72 w-full rounded-2xl bg-[#FFFBF7] object-contain"
+                />
+              </div>
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div className="space-y-3 max-w-2xl">
                   <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EBC1B7]/50 text-[#420D1C] text-xs font-semibold uppercase tracking-widest">
@@ -385,27 +392,35 @@ export function ProgramView({ settings, events }: ProgramViewProps) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Thème Civil */}
             <div className="rounded-2xl border border-[#EBC1B7] bg-[#FFFBF7] overflow-hidden flex flex-col">
-              <img
-                src={CIVIL_CEREMONY_PHOTO}
-                alt="Illustration thème Mariage Civil"
-                className="h-44 w-full object-cover"
-              />
+              <div className="grid grid-cols-2 gap-1 bg-white">
+                <img
+                  src="/images/couple/theme-civil-1.jpg"
+                  alt="Inspiration tenues Mariage Civil — Femmes et Hommes"
+                  className="h-56 w-full object-cover object-top"
+                />
+                <img
+                  src="/images/couple/theme-civil-2.jpg"
+                  alt="Inspiration tenues Mariage Civil — Costumes Hommes"
+                  className="h-56 w-full object-cover object-top"
+                />
+              </div>
               <div className="p-5 space-y-3 flex-1">
                 <h3 className="font-serif-title text-lg font-bold text-[#420D1C]">
-                  1. Mariage Civil — Floral Romantique
+                  1. Mariage Civil — Bordeaux, Olive &amp; Ivoire
                 </h3>
                 <p className="text-xs text-[#420D1C]/80 leading-relaxed">
-                  Inspiré par la douceur des jardins floraux : privilégiez des
-                  tenues légères, élégantes, aux teintes bordeaux, rose poudré,
-                  rose pastel, vert olive ou ivoire.
+                  Inspirations officielles pour vos tenues : robes et costumes
+                  dans les tons <strong>bordeaux</strong>,{" "}
+                  <strong>vert olive</strong>, <strong>rose poudré</strong> et{" "}
+                  <strong>beige / ivoire</strong>.
                 </p>
-                <div className="flex items-center gap-2 pt-1">
+                <div className="flex flex-wrap items-center gap-2 pt-1">
                   {[
                     { hex: "#420D1C", name: "Burgundy" },
                     { hex: "#8E303D", name: "Dusty Rose" },
-                    { hex: "#EBC1B7", name: "Baby Pink" },
-                    { hex: "#626B35", name: "Olive Green" },
-                    { hex: "#F7E3B5", name: "Ivory" },
+                    { hex: "#AEB081", name: "Olive clair" },
+                    { hex: "#626B35", name: "Vert Olive" },
+                    { hex: "#F7E3B5", name: "Ivoire / Beige" },
                   ].map((c) => (
                     <span
                       key={c.hex}
@@ -414,6 +429,25 @@ export function ProgramView({ settings, events }: ProgramViewProps) {
                       style={{ backgroundColor: c.hex }}
                     />
                   ))}
+                </div>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <a
+                    href="/images/couple/theme-civil-1.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] font-semibold text-[#8E303D] underline"
+                  >
+                    Agrandir planche 1
+                  </a>
+                  <span className="text-zinc-300">•</span>
+                  <a
+                    href="/images/couple/theme-civil-2.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] font-semibold text-[#8E303D] underline"
+                  >
+                    Agrandir planche 2
+                  </a>
                 </div>
               </div>
             </div>
