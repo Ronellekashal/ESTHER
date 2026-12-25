@@ -101,8 +101,7 @@ ON CONFLICT (slug) DO NOTHING;
 INSERT INTO public.love_story (step_key, title, date_label, story_date, description, location, display_order) VALUES
   ('premiere-rencontre', 'Notre rencontre à l’ESI', 'Date à préciser', NULL, 'C’est à Lubumbashi, à la Faculté ESI de l’Université de Lubumbashi, que nos chemins se sont croisés. Cette rencontre a marqué le début de notre belle histoire.', 'Faculté ESI, Université de Lubumbashi — Lubumbashi', 1),
   ('premier-rendez-vous', 'Notre premier rendez-vous', 'Premier regard, premier échange', '2022-05-03', 'Autour d''un simple échange, nos cœurs se sont reconnus sans même avoir besoin de grands discours. Dès ce premier rendez-vous, nous savions que notre plus belle histoire venait de commencer.', 'Lubumbashi', 2),
-  ('meilleurs-souvenirs', 'Nos meilleurs souvenirs', '2022 — 2025', '2024-08-18', 'Des voyages inoubliables, des fous rires quotidiens, des projets construits main dans la main et mille petits bonheurs partagés.', 'Côte d''Azur & Rome', 3),
-  ('demande-mariage', 'Notre demande en mariage', 'Décembre 2025', '2025-12-20', 'Sous les lumières hivernales face à un panorama féerique, une question murmurée avec émotion et un « Oui ! » prononcé les larmes aux yeux.', 'Annecy', 4),
+  ('demande-mariage', 'Notre demande en mariage', 'Décembre 2025', '2025-12-20', 'Sous les lumières hivernales face à un panorama féerique, une question murmurée avec émotion et un « Oui ! » prononcé les larmes aux yeux.', 'Annecy', 3),
   ('fiancailles', 'Nos fiançailles', 'Printemps 2026', '2026-04-11', 'L''officialisation de notre promesse entourés de nos deux familles réunies dans la joie, la prière et la gratitude.', 'Paris', 5),
   ('grand-jour', 'Notre grand jour', '19–20 février 2027', '2027-02-19', 'Le jour où nos deux cœurs s''uniront pour l''éternité devant la loi, devant Dieu et devant tous ceux que nous aimons.', 'Lubumbashi', 6)
 ON CONFLICT (step_key) DO NOTHING;

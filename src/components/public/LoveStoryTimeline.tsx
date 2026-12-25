@@ -12,9 +12,10 @@ interface LoveStoryTimelineProps {
 }
 
 export function LoveStoryTimeline({
-  steps,
+  steps: rawSteps,
   coupleName,
 }: LoveStoryTimelineProps) {
+  const steps = rawSteps.filter((s) => s.step_key !== "meilleurs-souvenirs");
   const [activeId, setActiveId] = useState<string>(steps[0]?.id || "");
 
   return (
@@ -112,24 +113,24 @@ export function LoveStoryTimeline({
                       : "md:col-start-1 md:row-start-1"
                   }`}
                 >
-                  <div className="overflow-hidden rounded-3xl border-2 border-[#EBC1B7] shadow-md aspect-[4/5] bg-white">
+                  <div className="overflow-hidden rounded-3xl border-2 border-[#EBC1B7] shadow-md aspect-[4/3] bg-[#FFFBF7]">
                     <img
                       src={getCouplePhotoUrl(step.image_url)}
                       alt={step.title}
-                      className="w-full h-full object-contain object-top hover:scale-[1.02] transition-transform duration-500"
+                      className="w-full h-full object-cover object-top hover:scale-[1.02] transition-transform duration-500"
                     />
                   </div>
                   {step.step_key === "demande-mariage" && (
-                    <div className="mt-4 overflow-hidden rounded-3xl border-2 border-[#EBC1B7] shadow-md aspect-[4/3] bg-white">
+                    <div className="mt-4 overflow-hidden rounded-3xl border-2 border-[#EBC1B7] shadow-md aspect-[4/3] bg-[#FFFBF7]">
                       <img
                         src="/images/couple/demande-mariage-2.jpg"
                         alt={`${step.title} — Souvenir 2`}
-                        className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500"
+                        className="w-full h-full object-cover object-top hover:scale-[1.02] transition-transform duration-500"
                       />
                     </div>
                   )}
                   {step.step_key === "dot" && (
-                    <div className="mt-4 overflow-hidden rounded-3xl border-2 border-[#EBC1B7] shadow-md aspect-[4/5] bg-white">
+                    <div className="mt-4 overflow-hidden rounded-3xl border-2 border-[#EBC1B7] shadow-md aspect-[4/3] bg-[#FFFBF7]">
                       <img
                         src="/images/couple/dot-2.jpg"
                         alt={`${step.title} — Souvenir 2`}

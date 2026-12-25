@@ -131,19 +131,6 @@ export const FALLBACK_LOVE_STORY: LoveStoryStep[] = [
     is_published: true,
   },
   {
-    id: "step-3",
-    step_key: "meilleurs-souvenirs",
-    title: "Nos meilleurs souvenirs",
-    date_label: "2022 — 2025",
-    story_date: "2024-08-18",
-    description:
-      "Des voyages inoubliables, des fous rires quotidiens, des projets construits main dans la main et mille petits bonheurs partagés.",
-    location: "Côte d'Azur & Rome",
-    image_url: "/images/couple/story-4.jpg",
-    display_order: 3,
-    is_published: true,
-  },
-  {
     id: "step-4",
     step_key: "demande-mariage",
     title: "Notre demande en mariage",
@@ -153,7 +140,7 @@ export const FALLBACK_LOVE_STORY: LoveStoryStep[] = [
       "Sous les lumières hivernales face à un panorama féerique, une question murmurée avec émotion et un « Oui ! » prononcé les larmes aux yeux.",
     location: "Annecy",
     image_url: "/images/couple/demande-mariage.jpg",
-    display_order: 4,
+    display_order: 3,
     is_published: true,
   },
   {
