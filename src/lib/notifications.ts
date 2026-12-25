@@ -17,7 +17,8 @@ export async function notifyCoupleOfGuestMessage(params: {
   let whatsappSent = false;
 
   const resendKey = process.env.RESEND_API_KEY?.trim();
-  const coupleEmail = process.env.COUPLE_NOTIFICATION_EMAIL?.trim();
+  const coupleEmail =
+    process.env.COUPLE_NOTIFICATION_EMAIL?.trim() || "ronellekashal@gmail.com";
   const fromEmail =
     process.env.NOTIFICATION_FROM_EMAIL?.trim() ||
     "Wedding Elegance <onboarding@resend.dev>";
