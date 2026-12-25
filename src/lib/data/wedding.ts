@@ -152,8 +152,7 @@ export const FALLBACK_LOVE_STORY: LoveStoryStep[] = [
     description:
       "Sous les lumières hivernales face à un panorama féerique, une question murmurée avec émotion et un « Oui ! » prononcé les larmes aux yeux.",
     location: "Annecy",
-    image_url:
-      "/api/couple-photos?file=INITIAL%2FWhatsApp%20Image%202026-12-02%20at%2011.39.54.jpeg",
+    image_url: "/images/couple/demande-mariage.jpg",
     display_order: 4,
     is_published: true,
   },

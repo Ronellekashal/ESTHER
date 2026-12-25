@@ -108,7 +108,7 @@ INSERT INTO public.love_story (step_key, title, date_label, story_date, descript
 ON CONFLICT (step_key) DO NOTHING;
 
 UPDATE public.love_story
-SET image_url = '/api/couple-photos?file=INITIAL%2FWhatsApp%20Image%202026-12-02%20at%2011.39.54.jpeg'
+SET image_url = '/images/couple/demande-mariage.jpg'
 WHERE step_key = 'demande-mariage';
 
 UPDATE public.love_story
