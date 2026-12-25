@@ -179,8 +179,7 @@ export const FALLBACK_LOVE_STORY: LoveStoryStep[] = [
     description:
       "Un moment de partage avec nos familles autour de la dot, selon nos traditions.",
     location: null,
-    image_url:
-      "/api/couple-photos?file=INITIAL%2FWhatsApp%20Image%202026-12-02%20at%2011.42.07.jpeg",
+    image_url: "/images/couple/dot-1.jpg",
     display_order: 6,
     is_published: true,
   },

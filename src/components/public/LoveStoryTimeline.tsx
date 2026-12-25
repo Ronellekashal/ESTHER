@@ -128,6 +128,15 @@ export function LoveStoryTimeline({
                       />
                     </div>
                   )}
+                  {step.step_key === "dot" && (
+                    <div className="mt-4 overflow-hidden rounded-3xl border-2 border-[#EBC1B7] shadow-md aspect-[4/5] bg-white">
+                      <img
+                        src="/images/couple/dot-2.jpg"
+                        alt={`${step.title} — Souvenir 2`}
+                        className="w-full h-full object-cover object-top hover:scale-[1.02] transition-transform duration-500"
+                      />
+                    </div>
+                  )}
                 </div>
               </motion.article>
             );

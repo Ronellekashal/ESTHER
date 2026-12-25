@@ -124,7 +124,7 @@ INSERT INTO public.love_story (
   NULL,
   'Un moment de partage avec nos familles autour de la dot, selon nos traditions.',
   NULL,
-  '/api/couple-photos?file=INITIAL%2FWhatsApp%20Image%202026-12-02%20at%2011.42.07.jpeg',
+  '/images/couple/dot-1.jpg',
   6
 )
 ON CONFLICT (step_key) DO UPDATE
