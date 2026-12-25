@@ -19,9 +19,9 @@ export function LoveStoryTimeline({
   const [activeId, setActiveId] = useState<string>(steps[0]?.id || "");
 
   return (
-    <div className="floral-pattern-bg py-14 sm:py-20">
+    <div className="floral-pattern-bg py-12 sm:py-18">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
+        <div className="text-center mb-12">
           <span className="text-xs uppercase tracking-[0.25em] text-[#8E303D] font-semibold">
             {coupleName}
           </span>
@@ -46,7 +46,7 @@ export function LoveStoryTimeline({
                   .getElementById(`story-${step.id}`)
                   ?.scrollIntoView({ behavior: "smooth", block: "center" });
               }}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all border ${
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all border cursor-pointer ${
                 activeId === step.id
                   ? "bg-[#420D1C] text-[#F7E3B5] border-[#420D1C] shadow-md"
                   : "bg-white/90 text-[#420D1C] border-[#EBC1B7] hover:bg-[#F7E3B5]/50"
@@ -58,9 +58,18 @@ export function LoveStoryTimeline({
         </div>
 
         {/* Chronologie verticale */}
-        <div className="relative space-y-10 before:hidden md:before:block before:absolute before:left-1/2 before:top-4 before:bottom-4 before:w-0.5 before:bg-[#EBC1B7] before:-translate-x-1/2">
+        <div className="relative space-y-12 before:hidden md:before:block before:absolute before:left-1/2 before:top-4 before:bottom-4 before:w-0.5 before:bg-[#EBC1B7] before:-translate-x-1/2">
           {steps.map((step, index) => {
             const isLeft = index % 2 === 0;
+            const hasSecondPhoto =
+              step.step_key === "demande-mariage" || step.step_key === "dot";
+            const secondPhotoUrl =
+              step.step_key === "demande-mariage"
+                ? "/images/couple/demande-mariage-2.jpg"
+                : step.step_key === "dot"
+                ? "/images/couple/dot-2.jpg"
+                : null;
+
             return (
               <motion.article
                 id={`story-${step.id}`}
@@ -70,7 +79,7 @@ export function LoveStoryTimeline({
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5 }}
                 onClick={() => setActiveId(step.id)}
-                className={`relative md:grid md:grid-cols-2 md:gap-10 items-center cursor-pointer`}
+                className="relative md:grid md:grid-cols-2 md:gap-10 items-center cursor-pointer"
               >
                 {/* Point central sur la ligne */}
                 <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#420D1C] border-4 border-[#F7E3B5] text-[#F7E3B5] items-center justify-center z-10 shadow">
@@ -105,7 +114,7 @@ export function LoveStoryTimeline({
                   </p>
                 </div>
 
-                {/* Carte Photo */}
+                {/* Cadre Photo naturel sans découpe ni marges blanches */}
                 <div
                   className={`mt-4 md:mt-0 ${
                     isLeft
@@ -113,31 +122,24 @@ export function LoveStoryTimeline({
                       : "md:col-start-1 md:row-start-1"
                   }`}
                 >
-                  <div className="overflow-hidden rounded-3xl border-2 border-[#EBC1B7] shadow-md aspect-[4/3] bg-[#FFFBF7]">
-                    <img
-                      src={getCouplePhotoUrl(step.image_url)}
-                      alt={step.title}
-                      className="w-full h-full object-cover object-top hover:scale-[1.02] transition-transform duration-500"
-                    />
+                  <div className="space-y-3">
+                    <div className="p-2 bg-white rounded-3xl border-2 border-[#EBC1B7] shadow-md">
+                      <img
+                        src={getCouplePhotoUrl(step.image_url)}
+                        alt={step.title}
+                        className="w-full h-auto max-h-[440px] object-cover object-top rounded-2xl block hover:scale-[1.01] transition-transform duration-500"
+                      />
+                    </div>
+                    {hasSecondPhoto && secondPhotoUrl && (
+                      <div className="p-2 bg-white rounded-3xl border-2 border-[#EBC1B7] shadow-md">
+                        <img
+                          src={secondPhotoUrl}
+                          alt={`${step.title} — Souvenir 2`}
+                          className="w-full h-auto max-h-[440px] object-cover object-top rounded-2xl block hover:scale-[1.01] transition-transform duration-500"
+                        />
+                      </div>
+                    )}
                   </div>
-                  {step.step_key === "demande-mariage" && (
-                    <div className="mt-4 overflow-hidden rounded-3xl border-2 border-[#EBC1B7] shadow-md aspect-[4/3] bg-[#FFFBF7]">
-                      <img
-                        src="/images/couple/demande-mariage-2.jpg"
-                        alt={`${step.title} — Souvenir 2`}
-                        className="w-full h-full object-cover object-top hover:scale-[1.02] transition-transform duration-500"
-                      />
-                    </div>
-                  )}
-                  {step.step_key === "dot" && (
-                    <div className="mt-4 overflow-hidden rounded-3xl border-2 border-[#EBC1B7] shadow-md aspect-[4/3] bg-[#FFFBF7]">
-                      <img
-                        src="/images/couple/dot-2.jpg"
-                        alt={`${step.title} — Souvenir 2`}
-                        className="w-full h-full object-cover object-top hover:scale-[1.02] transition-transform duration-500"
-                      />
-                    </div>
-                  )}
                 </div>
               </motion.article>
             );
