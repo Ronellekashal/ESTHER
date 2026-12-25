@@ -100,6 +100,11 @@ export function ProgramView({ settings, events }: ProgramViewProps) {
                       {civil.description}
                     </p>
                   )}
+                  <p className="text-xs sm:text-sm italic text-[#8E303D] bg-[#FFFBF7] border border-[#EBC1B7]/70 rounded-xl px-3.5 py-2">
+                    ✨ Petit mot des mariés : Promis, on essaiera de ne pas
+                    trembler en signant le registre… mais gardez vos mouchoirs
+                    à portée de main et votre plus beau sourire pour les photos !
+                  </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 text-sm">
                     <div className="flex items-start gap-2.5">
@@ -184,7 +189,7 @@ export function ProgramView({ settings, events }: ProgramViewProps) {
               <img
                 src="/images/couple/story-6.jpg"
                 alt="Hervé et Esther en tenues blanches pour le mariage religieux"
-                className="mb-8 h-56 w-full rounded-2xl bg-[#FFFBF7] object-contain object-top sm:h-72"
+                className="mb-8 h-80 w-full rounded-2xl bg-[#FFFBF7] object-cover object-top sm:h-[440px] shadow-md"
               />
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div className="space-y-3 max-w-2xl">
@@ -199,6 +204,12 @@ export function ProgramView({ settings, events }: ProgramViewProps) {
                       {religious.description}
                     </p>
                   )}
+                  <p className="text-xs sm:text-sm italic text-[#626B35] bg-white border border-[#626B35]/25 rounded-xl px-3.5 py-2">
+                    🙏 Petit mot des mariés : À l&apos;église, on passe les
+                    téléphones en mode silencieux, les cœurs en mode gratitude,
+                    et on se prépare pour un « Oui ! » si franc qu&apos;il
+                    résonnera jusqu&apos;au dernier rang !
+                  </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 text-sm">
                     <div className="flex items-start gap-2.5">
@@ -293,6 +304,12 @@ export function ProgramView({ settings, events }: ProgramViewProps) {
                       {evening.description}
                     </p>
                   )}
+                  <p className="text-xs sm:text-sm italic text-[#F7E3B5] bg-white/10 border border-white/20 rounded-xl px-3.5 py-2">
+                    🥂 Petit mot des mariés : Finies les formalités, place au
+                    festin et à la piste de danse ! N&apos;oubliez pas vos
+                    meilleurs pas (et des chaussures prêtes à tenir toute la
+                    soirée).
+                  </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 text-sm">
                     <div className="flex items-start gap-2.5">
