@@ -6,6 +6,7 @@ import {
 } from "@/lib/supabase/server";
 import { getWhatsAppConfigStatus } from "@/lib/whatsapp";
 import { WhatsAppSenderClient } from "@/components/admin/WhatsAppSenderClient";
+import { INITIAL_LOCAL_GUESTS } from "@/lib/data/tshisola-guests";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,20 @@ export default async function AdminWhatsAppPage() {
     ]);
     guests = gRes.data || [];
     deliveries = dRes.data || [];
+  }
+
+  if (guests.length === 0) {
+    guests = INITIAL_LOCAL_GUESTS.map((g) => ({
+      ...g,
+      invitation: {
+        id: `inv-${g.id}`,
+        guest_id: g.id,
+        access_token: g.access_token,
+        checkin_code: g.checkin_code,
+        pdf_status: "generated",
+        is_revoked: false,
+      },
+    }));
   }
 
   return (

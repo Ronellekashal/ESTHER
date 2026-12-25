@@ -57,6 +57,11 @@ export default function AdminGuestsPage() {
     loadGuests();
   }, []);
 
+  const totalSeats = useMemo(
+    () => guests.reduce((sum, g) => sum + (g.allocated_seats || 0), 0),
+    [guests]
+  );
+
   const filtered = useMemo(() => {
     return guests.filter((g) => {
       if (filterRsvp !== "all" && g.rsvp_status !== filterRsvp) return false;
@@ -197,7 +202,10 @@ export default function AdminGuestsPage() {
             GESTION DES INVITÉS
           </h1>
           <p className="text-sm text-[#420D1C]/75">
-            Ajoutez vos invités, leurs numéros WhatsApp et gérez leurs places.
+            Objectif : <strong>150 couples / 300 invités</strong> (1 invitation
+            avec numéro unique &amp; QR code par couple). Actuellement :{" "}
+            <strong>{guests.length} / 150 invitations</strong> ({totalSeats} /
+            300 places).
           </p>
         </div>
 

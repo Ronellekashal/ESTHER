@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient, isSupabaseAdminConfigured } from "@/lib/supabase/server";
 import { FALLBACK_APPROVED_MESSAGES } from "@/lib/data/wedding";
 import { guestMessageSchema } from "@/lib/validations";
+import { notifyCoupleOfGuestMessage } from "@/lib/notifications";
 import type { GuestMessage } from "@/types/database";
 
 // Mémoire locale pour le mode démo sans Supabase
@@ -71,6 +72,13 @@ export async function POST(request: NextRequest) {
         created_at: new Date().toISOString(),
       };
       localMessagesStore.unshift(localEntry);
+      await notifyCoupleOfGuestMessage({
+        authorName: parsed.data.author_name,
+        message: finalMessage,
+        emoji: parsed.data.emoji || "❤️",
+        audioUrl,
+        photoUrl: parsed.data.photo_url || null,
+      });
       return NextResponse.json({ ok: true, message: localEntry });
     }
 
@@ -105,6 +113,14 @@ export async function POST(request: NextRequest) {
         { status: 500 }
       );
     }
+
+    await notifyCoupleOfGuestMessage({
+      authorName: parsed.data.author_name,
+      message: finalMessage,
+      emoji: parsed.data.emoji || "❤️",
+      audioUrl,
+      photoUrl: parsed.data.photo_url || null,
+    });
 
     return NextResponse.json({ ok: true });
   } catch {

@@ -13,30 +13,35 @@ const LOCAL_CATEGORIES = [
   { id: "cat-eglise", slug: "eglise", label: "Église", display_order: 3 },
 ];
 
+// Stockage local en mémoire pour l'ajout/modification de couples (objectif 150 couples / 300 invités)
+const localGuestsStore = INITIAL_LOCAL_GUESTS.map((g) => ({
+  ...g,
+  category_id:
+    LOCAL_CATEGORIES.find((c) => c.label === g.category_label)?.id || null,
+  category:
+    LOCAL_CATEGORIES.find((c) => c.label === g.category_label) || null,
+  invitation: {
+    id: `inv-${g.id}`,
+    guest_id: g.id,
+    access_token: g.access_token,
+    checkin_code: g.checkin_code,
+    pdf_status: "generated" as const,
+    is_revoked: false,
+  },
+  created_at: new Date().toISOString(),
+  updated_at: new Date().toISOString(),
+}));
+
 export async function GET() {
   const auth = await requireApiAdmin(["super_admin", "organizer"]);
   if ("error" in auth) {
     return NextResponse.json({ error: auth.error }, { status: auth.status });
   }
   if (!isSupabaseAdminConfigured()) {
-    const guests = INITIAL_LOCAL_GUESTS.map((g) => ({
-      ...g,
-      category_id:
-        LOCAL_CATEGORIES.find((c) => c.label === g.category_label)?.id || null,
-      category:
-        LOCAL_CATEGORIES.find((c) => c.label === g.category_label) || null,
-      invitation: {
-        id: `inv-${g.id}`,
-        guest_id: g.id,
-        access_token: g.access_token,
-        checkin_code: g.checkin_code,
-        pdf_status: "pending",
-        is_revoked: false,
-      },
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    }));
-    return NextResponse.json({ guests, categories: LOCAL_CATEGORIES });
+    return NextResponse.json({
+      guests: localGuestsStore,
+      categories: LOCAL_CATEGORIES,
+    });
   }
 
   const admin = createAdminClient();
@@ -62,10 +67,78 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: auth.error }, { status: auth.status });
   }
   if (!isSupabaseAdminConfigured()) {
-    return NextResponse.json(
-      { error: "Supabase non configuré." },
-      { status: 503 }
-    );
+    try {
+      const body = await request.json();
+      const parsed = guestSchema.safeParse(body);
+      if (!parsed.success) {
+        return NextResponse.json(
+          { error: parsed.error.issues[0]?.message || "Données invalides." },
+          { status: 400 }
+        );
+      }
+
+      const countryCode = normalizeCountryCode(parsed.data.country_code);
+      const whatsappE164 = buildWhatsappE164(
+        countryCode,
+        parsed.data.whatsapp_number
+      );
+      if (!isValidE164(whatsappE164)) {
+        return NextResponse.json(
+          { error: "Numéro WhatsApp invalide." },
+          { status: 400 }
+        );
+      }
+
+      if (localGuestsStore.some((g) => g.whatsapp_e164 === whatsappE164)) {
+        return NextResponse.json(
+          { error: `Doublon : le numéro ${whatsappE164} existe déjà.` },
+          { status: 409 }
+        );
+      }
+
+      const seq = String(localGuestsStore.length + 1).padStart(3, "0");
+      const newId = `00000000-0000-4000-8000-000000000${seq}`;
+      const accessToken = generateAccessToken();
+      const checkinCode = `WE-CHK-CPL-${seq}`;
+      const cat =
+        LOCAL_CATEGORIES.find((c) => c.id === parsed.data.category_id) ||
+        LOCAL_CATEGORIES[0];
+
+      const newEntry = {
+        id: newId,
+        full_name: parsed.data.full_name,
+        couple_or_family_name: parsed.data.couple_or_family_name || null,
+        country_code: countryCode,
+        whatsapp_number: parsed.data.whatsapp_number.replace(/\D/g, ""),
+        whatsapp_e164: whatsappE164,
+        category_id: cat.id,
+        category_label: cat.label,
+        category: cat,
+        allocated_seats: parsed.data.allocated_seats,
+        rsvp_status: "pending" as const,
+        whatsapp_consent: parsed.data.whatsapp_consent,
+        access_token: accessToken,
+        checkin_code: checkinCode,
+        invitation: {
+          id: `inv-${newId}`,
+          guest_id: newId,
+          access_token: accessToken,
+          checkin_code: checkinCode,
+          pdf_status: "generated" as const,
+          is_revoked: false,
+        },
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      };
+
+      localGuestsStore.unshift(newEntry);
+      return NextResponse.json(
+        { ok: true, guest: newEntry, invitation: newEntry.invitation },
+        { status: 201 }
+      );
+    } catch {
+      return NextResponse.json({ error: "Requête invalide." }, { status: 400 });
+    }
   }
 
   try {

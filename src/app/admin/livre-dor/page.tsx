@@ -133,6 +133,11 @@ export default function AdminGuestbookPage() {
               </div>
 
               <p className="text-sm text-[#420D1C]/85">{m.message}</p>
+              {m.audio_url && (
+                <div className="p-2.5 rounded-2xl bg-[#FFFBF7] border border-[#EBC1B7]">
+                  <audio controls src={m.audio_url} className="w-full h-10" />
+                </div>
+              )}
 
               <div className="flex gap-2">
                 <input

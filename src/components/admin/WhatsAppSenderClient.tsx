@@ -228,12 +228,13 @@ export function WhatsAppSenderClient({
                 <th className="px-4 py-3.5">Statut PDF</th>
                 <th className="px-4 py-3.5">Statut WhatsApp</th>
                 <th className="px-4 py-3.5">Date d&apos;envoi</th>
+                <th className="px-4 py-3.5 text-right">Envoi direct</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EBC1B7]/40">
               {initialGuests.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="p-8 text-center text-[#420D1C]/60">
+                  <td colSpan={8} className="p-8 text-center text-[#420D1C]/60">
                     Aucun invité enregistré. Ajoutez des invités dans « Gestion
                     des invités ».
                   </td>
@@ -289,6 +290,24 @@ export function WhatsAppSenderClient({
                         {del?.sent_at
                           ? new Date(String(del.sent_at)).toLocaleString("fr-FR")
                           : "—"}
+                      </td>
+                      <td className="px-4 py-3 text-right whitespace-nowrap space-x-2">
+                        <a
+                          href={`/api/admin/invitations/preview/${gid}?download=1`}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-[#EBC1B7] text-[11px] font-semibold text-[#420D1C] hover:bg-[#F7E3B5]/40"
+                        >
+                          PDF
+                        </a>
+                        <a
+                          href={`https://wa.me/${String(g.whatsapp_e164).replace(/\D/g, "")}?text=${encodeURIComponent(
+                            `💍 INVITATION OFFICIELLE\n\nCher(e) ${String(g.full_name)},\n\nC'est avec une immense joie que nous vous invitons à célébrer le mariage de Hervé & Esther.\n\nAccédez à votre invitation numérique et confirmez votre présence pour le mariage civil ici :\n${typeof window !== "undefined" ? window.location.origin : "https://esther-kwbg.vercel.app"}/invitation?token=${String(inv?.access_token || "")}\n\nAvec toute notre affection,\nHervé & Esther ❤️`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#626B35] text-white text-[11px] font-semibold hover:bg-[#4c5428]"
+                        >
+                          WhatsApp
+                        </a>
                       </td>
                     </tr>
                   );
