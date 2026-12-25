@@ -119,6 +119,15 @@ export function LoveStoryTimeline({
                       className="w-full h-full object-contain object-top hover:scale-[1.02] transition-transform duration-500"
                     />
                   </div>
+                  {step.step_key === "demande-mariage" && (
+                    <div className="mt-4 overflow-hidden rounded-3xl border-2 border-[#EBC1B7] shadow-md aspect-[4/3] bg-white">
+                      <img
+                        src="/images/couple/demande-mariage-2.jpg"
+                        alt={`${step.title} — Souvenir 2`}
+                        className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500"
+                      />
+                    </div>
+                  )}
                 </div>
               </motion.article>
             );
