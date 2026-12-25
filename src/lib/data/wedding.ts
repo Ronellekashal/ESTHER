@@ -113,7 +113,7 @@ export const FALLBACK_LOVE_STORY: LoveStoryStep[] = [
     description:
       "C’est à Lubumbashi, à la Faculté ESI de l’Université de Lubumbashi, que nos chemins se sont croisés. Cette rencontre a marqué le début de notre belle histoire.",
     location: "Faculté ESI, Université de Lubumbashi — Lubumbashi",
-    image_url: "/images/couple/story-2.jpg",
+    image_url: "/images/couple/story-4.jpg",
     display_order: 1,
     is_published: true,
   },
