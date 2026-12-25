@@ -31,14 +31,14 @@ export default async function RsvpEntryPage({
             </div>
             <div>
               <h1 className="font-serif-title text-3xl font-bold text-[#420D1C]">
-                SEREZ-VOUS DES NÔTRES ?
+                CONFIRMER MA PRÉSENCE AU MARIAGE CIVIL
               </h1>
               <p className="mt-3 text-sm text-[#420D1C]/80 leading-relaxed">
-                Pour garantir la sécurité de votre invitation et respecter le
-                nombre de places attribuées, la confirmation de présence
-                s&apos;effectue depuis votre{" "}
-                <strong>lien personnel ou QR code</strong> figurant sur votre
-                invitation PDF reçue sur WhatsApp.
+                La confirmation de présence concerne{" "}
+                <strong>uniquement le mariage civil</strong>. Pour garantir la
+                sécurité de votre invitation et respecter le nombre de places
+                attribuées, elle s&apos;effectue depuis votre{" "}
+                <strong>lien personnel ou QR code</strong>.
               </p>
             </div>
 

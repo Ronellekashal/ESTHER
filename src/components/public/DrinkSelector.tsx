@@ -102,17 +102,26 @@ export function DrinkSelector({
     >
       <div className="max-w-5xl mx-auto space-y-8">
         <div className="text-center">
-          <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.25em] text-zinc-400">
+          <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.25em] text-[#EBC1B7]">
             <Sparkles className="w-3.5 h-3.5" />
-            Soirée Black Elegance
+            Mariage Civil • Menu Cocktails
           </span>
           <h2 className="mt-2 font-serif-title text-3xl sm:text-4xl font-bold text-white">
-            🥂 CHOISISSEZ VOTRE BOISSON POUR NOTRE SOIRÉE
+            🥂 CHOISISSEZ VOTRE BOISSON POUR LE MARIAGE CIVIL
           </h2>
-          <p className="mt-2 text-sm text-zinc-300 max-w-2xl mx-auto">
-            Chaque participant confirmé peut sélectionner sa boisson préférée
-            pour la réception (un choix par personne).
+          <p className="mt-2 text-sm text-[#F7E3B5]/90 max-w-2xl mx-auto">
+            Chaque participant confirmé au mariage civil peut sélectionner son
+            cocktail préféré ci-dessous (un choix par personne).
           </p>
+        </div>
+
+        {/* Affiche officielle du menu cocktails du mariage civil */}
+        <div className="max-w-md mx-auto rounded-3xl overflow-hidden border-2 border-[#F7E3B5]/60 bg-white shadow-xl">
+          <img
+            src="/images/couple/menu-cocktails-civil.jpg"
+            alt="Menu officiel des cocktails pour le mariage civil"
+            className="w-full h-auto object-contain"
+          />
         </div>
 
         {/* Sélecteur de participant pour les couples/familles */}

@@ -178,7 +178,7 @@ export function DigitalInvitationCard({
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#420D1C] text-[#F7E3B5] text-sm font-semibold hover:bg-[#8E303D] transition"
                   >
                     <CheckCircle2 className="w-4 h-4" />
-                    CONFIRMER MA PRÉSENCE
+                    CONFIRMER POUR LE MARIAGE CIVIL
                   </Link>
                   <a
                     href="/api/calendar"
