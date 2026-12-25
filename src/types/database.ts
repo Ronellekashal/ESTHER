@@ -180,6 +180,7 @@ export interface GuestMessage {
   emoji: string | null;
   photo_url: string | null;
   photo_storage_path: string | null;
+  audio_url?: string | null;
   status: MessageStatus;
   couple_reply: string | null;
   replied_at: string | null;

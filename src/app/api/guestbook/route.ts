@@ -2,10 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient, isSupabaseAdminConfigured } from "@/lib/supabase/server";
 import { FALLBACK_APPROVED_MESSAGES } from "@/lib/data/wedding";
 import { guestMessageSchema } from "@/lib/validations";
+import type { GuestMessage } from "@/types/database";
+
+// Mémoire locale pour le mode démo sans Supabase
+const localMessagesStore: GuestMessage[] = [...FALLBACK_APPROVED_MESSAGES];
 
 export async function GET() {
   if (!isSupabaseAdminConfigured()) {
-    return NextResponse.json({ messages: FALLBACK_APPROVED_MESSAGES });
+    return NextResponse.json({ messages: localMessagesStore });
   }
 
   const admin = createAdminClient();
@@ -16,26 +20,16 @@ export async function GET() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    return NextResponse.json(
-      { error: "Impossible de charger les messages du livre d'or." },
-      { status: 500 }
-    );
+    return NextResponse.json({ messages: localMessagesStore });
   }
 
   return NextResponse.json({
     messages:
-      data && data.length > 0 ? data : FALLBACK_APPROVED_MESSAGES,
+      data && data.length > 0 ? data : localMessagesStore,
   });
 }
 
 export async function POST(request: NextRequest) {
-  if (!isSupabaseAdminConfigured()) {
-    return NextResponse.json(
-      { error: "Base de données Supabase non configurée." },
-      { status: 503 }
-    );
-  }
-
   try {
     const body = await request.json();
     const parsed = guestMessageSchema.safeParse(body);
@@ -44,6 +38,40 @@ export async function POST(request: NextRequest) {
         { error: parsed.error.issues[0]?.message || "Message invalide." },
         { status: 400 }
       );
+    }
+
+    const textMessage = parsed.data.message.trim();
+    const audioUrl = parsed.data.audio_url || null;
+
+    if (!textMessage && !audioUrl) {
+      return NextResponse.json(
+        {
+          error:
+            "Veuillez écrire un message ou enregistrer un message vocal.",
+        },
+        { status: 400 }
+      );
+    }
+
+    const finalMessage = textMessage || "Message vocal pour les mariés 🎙️";
+
+    if (!isSupabaseAdminConfigured()) {
+      const localEntry: GuestMessage = {
+        id: `local-msg-${Date.now()}`,
+        guest_id: null,
+        author_name: parsed.data.author_name,
+        message: finalMessage,
+        emoji: parsed.data.emoji || "❤️",
+        photo_url: parsed.data.photo_url || null,
+        photo_storage_path: parsed.data.photo_storage_path || null,
+        audio_url: audioUrl,
+        status: "approved",
+        couple_reply: null,
+        replied_at: null,
+        created_at: new Date().toISOString(),
+      };
+      localMessagesStore.unshift(localEntry);
+      return NextResponse.json({ ok: true, message: localEntry });
     }
 
     const admin = createAdminClient();
@@ -63,10 +91,11 @@ export async function POST(request: NextRequest) {
     const { error } = await admin.from("guest_messages").insert({
       guest_id: guestId,
       author_name: parsed.data.author_name,
-      message: parsed.data.message,
+      message: finalMessage,
       emoji: parsed.data.emoji || "❤️",
       photo_url: parsed.data.photo_url || null,
       photo_storage_path: parsed.data.photo_storage_path || null,
+      audio_url: audioUrl,
       status: "pending",
     });
 

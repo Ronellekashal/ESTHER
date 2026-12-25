@@ -66,11 +66,13 @@ export const guestMessageSchema = z.object({
   message: z
     .string()
     .trim()
-    .min(4, "Votre message est trop court.")
-    .max(1500, "Votre message ne peut pas dépasser 1500 caractères."),
+    .max(1500, "Votre message ne peut pas dépasser 1500 caractères.")
+    .optional()
+    .default(""),
   emoji: z.string().trim().max(16).optional().default("❤️"),
-  photo_url: z.string().url().optional().nullable(),
+  photo_url: z.string().optional().nullable(),
   photo_storage_path: z.string().optional().nullable(),
+  audio_url: z.string().optional().nullable(),
 });
 
 export const weddingSettingsSchema = z.object({

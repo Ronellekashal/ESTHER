@@ -14,12 +14,13 @@ import {
 import QRCode from "qrcode";
 import type { WeddingEvent, WeddingSettings } from "@/types/database";
 import { formatFrenchDate, formatTimeFr } from "@/lib/utils";
+import { buildGoogleMapsUrl } from "@/lib/google-maps";
 
-// Format A5 vertical : 419.53 pt x 595.28 pt — 1 seule page luxueuse, claire et lisible
+// Format A5 vertical : 419.53 pt x 595.28 pt — 1 seule page claire, grande photo & liens Google Maps
 const styles = StyleSheet.create({
   page: {
     backgroundColor: "#FAF3EB",
-    padding: 12,
+    padding: 11,
     fontFamily: "Helvetica",
     color: "#2A1219",
   },
@@ -27,80 +28,68 @@ const styles = StyleSheet.create({
     flex: 1,
     borderWidth: 1.5,
     borderColor: "#C59B43",
-    padding: 4,
+    padding: 3.5,
     backgroundColor: "#FFFDF9",
   },
   innerFrame: {
     flex: 1,
     borderWidth: 0.7,
     borderColor: "#8E303D",
-    padding: 10,
+    padding: 9,
     justifyContent: "space-between",
   },
-  topSection: {
-    alignItems: "center",
-  },
-  visualsRow: {
+  heroBanner: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
     gap: 10,
-    marginBottom: 4,
+    backgroundColor: "#FFF9F5",
+    borderWidth: 0.7,
+    borderColor: "#EBC1B7",
+    borderRadius: 6,
+    padding: 6,
   },
-  photoWrapper: {
-    width: 62,
-    height: 62,
-    borderRadius: 31,
-    borderWidth: 1.8,
+  coupleRectPhoto: {
+    width: 96,
+    height: 114,
+    borderRadius: 6,
+    borderWidth: 1.5,
     borderColor: "#C59B43",
-    overflow: "hidden",
-    backgroundColor: "#1C2F23",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  couplePhotoWrapper: {
-    width: 62,
-    height: 62,
-    borderRadius: 31,
-    borderWidth: 1.8,
-    borderColor: "#8E303D",
-    overflow: "hidden",
-    backgroundColor: "#F7E3B5",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  couplePhoto: {
-    width: 62,
-    height: 62,
     objectFit: "cover",
   },
+  heroTextCol: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   eyebrow: {
-    fontSize: 6.5,
-    letterSpacing: 2.2,
+    fontSize: 6.2,
+    letterSpacing: 2,
     color: "#8E303D",
     textTransform: "uppercase",
-    marginBottom: 1,
+    marginBottom: 2,
   },
   coupleNames: {
-    fontSize: 21,
+    fontSize: 20,
     fontFamily: "Times-BoldItalic",
     color: "#420D1C",
+    textAlign: "center",
   },
   goldDivider: {
-    width: 65,
+    width: 55,
     height: 1,
     backgroundColor: "#C59B43",
     marginVertical: 3,
   },
   slogan: {
-    fontSize: 7.3,
+    fontSize: 7,
     fontFamily: "Times-Italic",
     color: "#626B35",
+    textAlign: "center",
   },
   recipientCard: {
     backgroundColor: "#420D1C",
-    borderRadius: 6,
-    paddingVertical: 6,
+    borderRadius: 5,
+    paddingVertical: 5,
     paddingHorizontal: 10,
     flexDirection: "row",
     justifyContent: "space-between",
@@ -108,13 +97,13 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   recipientLabel: {
-    fontSize: 6,
-    letterSpacing: 1.2,
+    fontSize: 5.8,
+    letterSpacing: 1.1,
     color: "#EBC1B7",
     textTransform: "uppercase",
   },
   recipientName: {
-    fontSize: 10.5,
+    fontSize: 10,
     fontFamily: "Times-Bold",
     color: "#F7E3B5",
     marginTop: 1,
@@ -122,22 +111,22 @@ const styles = StyleSheet.create({
   seatsBadge: {
     backgroundColor: "#F7E3B5",
     color: "#420D1C",
-    fontSize: 7,
+    fontSize: 6.8,
     fontFamily: "Helvetica-Bold",
-    paddingVertical: 3,
+    paddingVertical: 2.5,
     paddingHorizontal: 8,
     borderRadius: 10,
   },
   messageBody: {
-    fontSize: 7.3,
-    lineHeight: 1.38,
+    fontSize: 7,
+    lineHeight: 1.35,
     color: "#3A1C24",
     textAlign: "center",
-    paddingHorizontal: 6,
+    paddingHorizontal: 4,
     marginVertical: 3,
   },
   ceremoniesWrap: {
-    gap: 4,
+    gap: 3.5,
   },
   ceremonyBox: {
     borderWidth: 0.6,
@@ -146,8 +135,8 @@ const styles = StyleSheet.create({
     borderLeftColor: "#8E303D",
     backgroundColor: "#FFF9F5",
     borderRadius: 4,
-    paddingVertical: 4.5,
-    paddingHorizontal: 8,
+    paddingVertical: 4,
+    paddingHorizontal: 7,
   },
   ceremonyBoxGreen: {
     borderWidth: 0.6,
@@ -156,8 +145,8 @@ const styles = StyleSheet.create({
     borderLeftColor: "#626B35",
     backgroundColor: "#FAFBF6",
     borderRadius: 4,
-    paddingVertical: 4.5,
-    paddingHorizontal: 8,
+    paddingVertical: 4,
+    paddingHorizontal: 7,
   },
   ceremonyBoxGold: {
     borderWidth: 0.8,
@@ -166,30 +155,41 @@ const styles = StyleSheet.create({
     borderLeftColor: "#420D1C",
     backgroundColor: "#FDF5E6",
     borderRadius: 4,
-    paddingVertical: 4.5,
-    paddingHorizontal: 8,
+    paddingVertical: 4,
+    paddingHorizontal: 7,
+  },
+  ceremonyHeaderRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   ceremonyTitle: {
-    fontSize: 8.3,
+    fontSize: 8,
     fontFamily: "Times-Bold",
     color: "#420D1C",
   },
+  mapsLink: {
+    fontSize: 6.2,
+    fontFamily: "Helvetica-Bold",
+    color: "#626B35",
+    textDecoration: "underline",
+  },
   ceremonyMeta: {
-    fontSize: 7,
+    fontSize: 6.8,
     fontFamily: "Helvetica-Bold",
     color: "#8E303D",
     marginTop: 1,
   },
   ceremonyPlace: {
-    fontSize: 6.7,
+    fontSize: 6.5,
     color: "#3F2A30",
-    marginTop: 1,
+    marginTop: 0.5,
   },
   dressCode: {
-    fontSize: 6.3,
+    fontSize: 6.2,
     fontFamily: "Helvetica-Bold",
     color: "#420D1C",
-    marginTop: 1.5,
+    marginTop: 1,
   },
   footer: {
     borderTopWidth: 0.8,
@@ -205,12 +205,12 @@ const styles = StyleSheet.create({
     width: "26%",
   },
   qrImg: {
-    width: 50,
-    height: 50,
+    width: 48,
+    height: 48,
     marginBottom: 2,
   },
   qrLabel: {
-    fontSize: 5.8,
+    fontSize: 5.6,
     fontFamily: "Helvetica-Bold",
     color: "#420D1C",
     textAlign: "center",
@@ -221,21 +221,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
   },
   centerTitle: {
-    fontSize: 7,
+    fontSize: 6.8,
     fontFamily: "Helvetica-Bold",
     color: "#420D1C",
     textAlign: "center",
-    marginBottom: 2.5,
+    marginBottom: 2,
   },
   linkBtn: {
-    fontSize: 7,
+    fontSize: 6.8,
     fontFamily: "Helvetica-Bold",
     color: "#8E303D",
     textDecoration: "underline",
     textAlign: "center",
   },
   subHint: {
-    fontSize: 5.8,
+    fontSize: 5.6,
     color: "#626B35",
     marginTop: 2,
     textAlign: "center",
@@ -244,7 +244,13 @@ const styles = StyleSheet.create({
 
 function readLocalImageDataUri(relativeFile: string): string | null {
   try {
-    const filePath = path.join(process.cwd(), "public", "images", "couple", relativeFile);
+    const filePath = path.join(
+      process.cwd(),
+      "public",
+      "images",
+      "couple",
+      relativeFile
+    );
     if (fs.existsSync(filePath)) {
       const buf = fs.readFileSync(filePath);
       const ext = relativeFile.toLowerCase().endsWith(".png") ? "png" : "jpeg";
@@ -288,6 +294,12 @@ export async function generateInvitationPdfBuffer(
   const religiousEvent = params.events.find((e) => e.event_type === "religious");
   const eveningEvent = params.events.find((e) => e.event_type === "evening");
 
+  const civilMapUrl = civilEvent ? buildGoogleMapsUrl(civilEvent) : null;
+  const religiousMapUrl = religiousEvent
+    ? buildGoogleMapsUrl(religiousEvent)
+    : null;
+  const eveningMapUrl = eveningEvent ? buildGoogleMapsUrl(eveningEvent) : null;
+
   const personalizedMessage = `Cher(e) ${params.guestName}, ${params.settings.invitation_message}`;
 
   const doc = (
@@ -299,29 +311,29 @@ export async function generateInvitationPdfBuffer(
       <Page size="A5" style={styles.page}>
         <View style={styles.outerFrame}>
           <View style={styles.innerFrame}>
-            {/* En-tête avec uniquement la photo du couple + initiales HE transparentes */}
-            <View style={styles.topSection}>
+            {/* Grande photo rectangulaire du couple + Initiales HE */}
+            <View style={styles.heroBanner}>
               {couplePhotoDataUri && (
-                <View style={styles.couplePhotoWrapper}>
-                  <Image
-                    src={couplePhotoDataUri}
-                    style={styles.couplePhoto}
-                  />
-                </View>
-              )}
-              {initialDataUri && (
                 <Image
-                  src={initialDataUri}
-                  style={{ height: 26, width: "auto", marginVertical: 2 }}
+                  src={couplePhotoDataUri}
+                  style={styles.coupleRectPhoto}
                 />
               )}
-              <Text style={styles.eyebrow}>Invitation Officielle</Text>
-              <Text style={styles.coupleNames}>
-                {params.settings.groom_first_name} &amp;{" "}
-                {params.settings.bride_first_name}
-              </Text>
-              <View style={styles.goldDivider} />
-              <Text style={styles.slogan}>« {params.settings.slogan} »</Text>
+              <View style={styles.heroTextCol}>
+                {initialDataUri && (
+                  <Image
+                    src={initialDataUri}
+                    style={{ height: 32, width: "auto", marginBottom: 2 }}
+                  />
+                )}
+                <Text style={styles.eyebrow}>Invitation Officielle</Text>
+                <Text style={styles.coupleNames}>
+                  {params.settings.groom_first_name} &amp;{" "}
+                  {params.settings.bride_first_name}
+                </Text>
+                <View style={styles.goldDivider} />
+                <Text style={styles.slogan}>« {params.settings.slogan} »</Text>
+              </View>
             </View>
 
             {/* Destinataire */}
@@ -336,14 +348,23 @@ export async function generateInvitationPdfBuffer(
               </Text>
             </View>
 
-            {/* Message personnalisé nominatif pour le couple */}
+            {/* Message d'invitation nominatif */}
             <Text style={styles.messageBody}>{personalizedMessage}</Text>
 
-            {/* Programme des 3 cérémonies */}
+            {/* Programme des 3 cérémonies avec liens Google Maps */}
             <View style={styles.ceremoniesWrap}>
               {civilEvent && (
                 <View style={styles.ceremonyBox}>
-                  <Text style={styles.ceremonyTitle}>1. {civilEvent.title}</Text>
+                  <View style={styles.ceremonyHeaderRow}>
+                    <Text style={styles.ceremonyTitle}>
+                      1. {civilEvent.title}
+                    </Text>
+                    {civilMapUrl && (
+                      <Link src={civilMapUrl} style={styles.mapsLink}>
+                        Google Maps
+                      </Link>
+                    )}
+                  </View>
                   <Text style={styles.ceremonyMeta}>
                     {formatFrenchDate(civilEvent.event_date)} •{" "}
                     {formatTimeFr(civilEvent.start_time)}
@@ -356,9 +377,16 @@ export async function generateInvitationPdfBuffer(
 
               {religiousEvent && (
                 <View style={styles.ceremonyBoxGreen}>
-                  <Text style={styles.ceremonyTitle}>
-                    2. {religiousEvent.title}
-                  </Text>
+                  <View style={styles.ceremonyHeaderRow}>
+                    <Text style={styles.ceremonyTitle}>
+                      2. {religiousEvent.title}
+                    </Text>
+                    {religiousMapUrl && (
+                      <Link src={religiousMapUrl} style={styles.mapsLink}>
+                        Google Maps
+                      </Link>
+                    )}
+                  </View>
                   <Text style={styles.ceremonyMeta}>
                     {formatFrenchDate(religiousEvent.event_date)} •{" "}
                     {formatTimeFr(religiousEvent.start_time)}
@@ -371,7 +399,16 @@ export async function generateInvitationPdfBuffer(
 
               {eveningEvent && (
                 <View style={styles.ceremonyBoxGold}>
-                  <Text style={styles.ceremonyTitle}>3. {eveningEvent.title}</Text>
+                  <View style={styles.ceremonyHeaderRow}>
+                    <Text style={styles.ceremonyTitle}>
+                      3. {eveningEvent.title}
+                    </Text>
+                    {eveningMapUrl && (
+                      <Link src={eveningMapUrl} style={styles.mapsLink}>
+                        Google Maps
+                      </Link>
+                    )}
+                  </View>
                   <Text style={styles.ceremonyMeta}>
                     {formatFrenchDate(eveningEvent.event_date)} • À partir de{" "}
                     {formatTimeFr(eveningEvent.start_time)}

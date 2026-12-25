@@ -31,7 +31,7 @@ export const FALLBACK_WEDDING_SETTINGS: WeddingSettings = {
   invitation_quote:
     "Aimer, ce n'est pas se regarder l'un l'autre, c'est regarder ensemble dans la même direction.",
   invitation_message:
-    "C'est avec une immense joie que nous vous invitons à célébrer notre union. Votre présence à nos côtés rendra cette journée inoubliable.",
+    "C'est avec une immense émotion et le cœur rempli de gratitude que nous vous invitons à célébrer l'union de nos deux vies. Votre présence, vos prières et votre joie à nos côtés feront de ces instants précieux des souvenirs gravés pour l'éternité.",
   dress_code_evening: "BLACK ELEGANCE — Tenue noire uniquement",
   contact_email: "contact@wedding-elegance.fr",
   contact_phone: null,

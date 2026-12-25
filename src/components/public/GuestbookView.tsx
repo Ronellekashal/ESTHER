@@ -1,7 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
-import { Heart, ImagePlus, Loader2, MessageSquareHeart, Send } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  Heart,
+  ImagePlus,
+  Loader2,
+  MessageSquareHeart,
+  Mic,
+  Send,
+  Square,
+  Trash2,
+} from "lucide-react";
 import type { GuestMessage } from "@/types/database";
 
 const EMOJIS = ["❤️", "💍", "🥂", "💐", "✨", "🥳", "🕊️", "💕"];
@@ -19,25 +28,116 @@ export function GuestbookView({
   accessToken,
   defaultAuthorName,
 }: GuestbookViewProps) {
-  const [messages] = useState<GuestMessage[]>(initialMessages);
+  const [messages, setMessages] = useState<GuestMessage[]>(initialMessages);
   const [authorName, setAuthorName] = useState(defaultAuthorName || "");
   const [message, setMessage] = useState("");
   const [emoji, setEmoji] = useState("❤️");
   const [photoFile, setPhotoFile] = useState<File | null>(null);
+
+  // Enregistrement vocal
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordSeconds, setRecordSeconds] = useState(0);
+  const [audioBlob, setAudioBlob] = useState<Blob | null>(null);
+  const [audioPreviewUrl, setAudioPreviewUrl] = useState<string | null>(null);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<BlobPart[]>([]);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{
     type: "success" | "error";
     text: string;
   } | null>(null);
 
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+      if (audioPreviewUrl) URL.revokeObjectURL(audioPreviewUrl);
+    };
+  }, [audioPreviewUrl]);
+
+  const startRecording = async () => {
+    setFeedback(null);
+    if (
+      typeof navigator === "undefined" ||
+      !navigator.mediaDevices?.getUserMedia
+    ) {
+      setFeedback({
+        type: "error",
+        text: "L'enregistrement vocal n'est pas pris en charge sur ce navigateur.",
+      });
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const recorder = new MediaRecorder(stream);
+      chunksRef.current = [];
+
+      recorder.ondataavailable = (ev) => {
+        if (ev.data.size > 0) chunksRef.current.push(ev.data);
+      };
+
+      recorder.onstop = () => {
+        const mime = recorder.mimeType || "audio/webm";
+        const blob = new Blob(chunksRef.current, { type: mime });
+        setAudioBlob(blob);
+        setAudioPreviewUrl((prev) => {
+          if (prev) URL.revokeObjectURL(prev);
+          return URL.createObjectURL(blob);
+        });
+        stream.getTracks().forEach((t) => t.stop());
+      };
+
+      mediaRecorderRef.current = recorder;
+      recorder.start();
+      setIsRecording(true);
+      setRecordSeconds(0);
+      timerRef.current = setInterval(() => {
+        setRecordSeconds((s) => s + 1);
+      }, 1000);
+    } catch {
+      setFeedback({
+        type: "error",
+        text: "Accès au microphone refusé. Veuillez autoriser le micro pour enregistrer un message vocal.",
+      });
+    }
+  };
+
+  const stopRecording = () => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+    mediaRecorderRef.current?.stop();
+    setIsRecording(false);
+  };
+
+  const clearAudio = () => {
+    setAudioBlob(null);
+    if (audioPreviewUrl) URL.revokeObjectURL(audioPreviewUrl);
+    setAudioPreviewUrl(null);
+    setRecordSeconds(0);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFeedback(null);
+
+    if (!message.trim() && !audioBlob) {
+      setFeedback({
+        type: "error",
+        text: "Veuillez écrire un message ou enregistrer un message vocal.",
+      });
+      return;
+    }
+
     setSubmitting(true);
 
     try {
       let photoUrl: string | null = null;
       let photoStoragePath: string | null = null;
+      let audioUrl: string | null = null;
 
       if (photoFile) {
         const fd = new FormData();
@@ -59,6 +159,29 @@ export function GuestbookView({
         photoStoragePath = uploadJson.storagePath;
       }
 
+      if (audioBlob) {
+        const fd = new FormData();
+        const ext = audioBlob.type.includes("mp4") ? "mp4" : "webm";
+        const audioFile = new File([audioBlob], `voix-${Date.now()}.${ext}`, {
+          type: audioBlob.type || "audio/webm",
+        });
+        fd.append("file", audioFile);
+        const audioRes = await fetch("/api/guestbook/upload", {
+          method: "POST",
+          body: fd,
+        });
+        const audioJson = await audioRes.json();
+        if (!audioRes.ok) {
+          setFeedback({
+            type: "error",
+            text: audioJson.error || "Erreur lors de l'envoi du message vocal.",
+          });
+          setSubmitting(false);
+          return;
+        }
+        audioUrl = audioJson.publicUrl;
+      }
+
       const res = await fetch("/api/guestbook", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -69,6 +192,7 @@ export function GuestbookView({
           emoji,
           photo_url: photoUrl,
           photo_storage_path: photoStoragePath,
+          audio_url: audioUrl,
         }),
       });
 
@@ -81,11 +205,16 @@ export function GuestbookView({
         return;
       }
 
+      if (data.message) {
+        setMessages((prev) => [data.message as GuestMessage, ...prev]);
+      }
+
       setMessage("");
       setPhotoFile(null);
+      clearAudio();
       setFeedback({
         type: "success",
-        text: "Merci infiniment pour vos félicitations ! Votre message a été enregistré et sera publié dès validation par les mariés.",
+        text: "Merci infiniment pour vos félicitations ! Votre message (et/ou vocal) a bien été enregistré.",
       });
     } catch {
       setFeedback({
@@ -108,8 +237,8 @@ export function GuestbookView({
             LAISSEZ-NOUS UN MESSAGE D&apos;AMOUR ❤️
           </h1>
           <p className="mt-3 text-sm text-[#420D1C]/80">
-            Vos mots doux, bénédictions et souvenirs seront conservés pour
-            toujours et projetés sur le mur en direct pendant la soirée.
+            Écrivez vos mots doux ou enregistrez un{" "}
+            <strong>message vocal</strong> pour les mariés.
           </p>
         </div>
 
@@ -127,7 +256,7 @@ export function GuestbookView({
               required
               value={authorName}
               onChange={(e) => setAuthorName(e.target.value)}
-              placeholder="Ex. Marie & Thomas"
+              placeholder="Ex. Couple Louis Kyalwe"
               className="w-full px-4 py-3 rounded-xl border border-[#EBC1B7] text-sm text-[#420D1C] focus:outline-none focus:ring-2 focus:ring-[#8E303D]"
             />
           </div>
@@ -156,16 +285,59 @@ export function GuestbookView({
 
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-[#420D1C] mb-1.5">
-              Votre message de félicitations
+              Votre message écrit (ou laissez un vocal ci-dessous)
             </label>
             <textarea
               rows={4}
-              required
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Écrivez vos vœux de bonheur aux mariés..."
               className="w-full px-4 py-3 rounded-xl border border-[#EBC1B7] text-sm text-[#420D1C] focus:outline-none focus:ring-2 focus:ring-[#8E303D]"
             />
+          </div>
+
+          {/* Enregistreur Vocal (Voice) */}
+          <div className="p-4 rounded-2xl bg-[#FFFBF7] border border-[#EBC1B7] space-y-3">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#420D1C]">
+              🎙️ Ou enregistrer un message vocal (Voice)
+            </label>
+
+            {!audioPreviewUrl ? (
+              <div className="flex flex-wrap items-center gap-3">
+                {!isRecording ? (
+                  <button
+                    type="button"
+                    onClick={startRecording}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#8E303D] text-white text-xs sm:text-sm font-semibold hover:bg-[#420D1C] transition cursor-pointer"
+                  >
+                    <Mic className="w-4 h-4" />
+                    Enregistrer ma voix
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={stopRecording}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-red-600 text-white text-xs sm:text-sm font-semibold animate-pulse cursor-pointer"
+                  >
+                    <Square className="w-4 h-4 fill-current" />
+                    Arrêter ({String(Math.floor(recordSeconds / 60)).padStart(2, "0")}:
+                    {String(recordSeconds % 60).padStart(2, "0")})
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="flex flex-col sm:flex-row items-center gap-3">
+                <audio controls src={audioPreviewUrl} className="w-full h-10" />
+                <button
+                  type="button"
+                  onClick={clearAudio}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-red-200 text-red-700 text-xs font-semibold hover:bg-red-50 shrink-0"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  Supprimer
+                </button>
+              </div>
+            )}
           </div>
 
           <div>
@@ -177,7 +349,7 @@ export function GuestbookView({
               <span className="text-xs sm:text-sm text-[#420D1C]/80 truncate">
                 {photoFile
                   ? photoFile.name
-                  : "Cliquez pour joindre une image (JPEG, PNG, WebP — max 5 Mo)"}
+                  : "Cliquez pour joindre une image (JPEG, PNG, WebP — max 10 Mo)"}
               </span>
               <input
                 type="file"
@@ -202,7 +374,7 @@ export function GuestbookView({
 
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || isRecording}
             className="w-full py-4 rounded-full bg-[#420D1C] text-[#F7E3B5] font-semibold text-sm tracking-wide hover:bg-[#8E303D] transition shadow-md flex items-center justify-center gap-2 disabled:opacity-60"
           >
             {submitting ? (
@@ -242,9 +414,16 @@ export function GuestbookView({
                       </span>
                       <span className="text-2xl">{msg.emoji || "❤️"}</span>
                     </div>
-                    <p className="text-sm text-[#420D1C]/85 leading-relaxed whitespace-pre-line">
-                      {msg.message}
-                    </p>
+                    {msg.message && (
+                      <p className="text-sm text-[#420D1C]/85 leading-relaxed whitespace-pre-line">
+                        {msg.message}
+                      </p>
+                    )}
+                    {msg.audio_url && (
+                      <div className="mt-3 p-2.5 rounded-2xl bg-[#FFFBF7] border border-[#EBC1B7]">
+                        <audio controls src={msg.audio_url} className="w-full h-10" />
+                      </div>
+                    )}
                     {msg.photo_url && (
                       <div className="mt-4 rounded-2xl overflow-hidden border border-[#EBC1B7]/60 max-h-64">
                         <img
