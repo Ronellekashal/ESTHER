@@ -27,7 +27,7 @@ export const FALLBACK_WEDDING_SETTINGS: WeddingSettings = {
   wedding_date: "2027-02-19",
   wedding_datetime: "2027-02-19T09:00:00+02:00",
   rsvp_deadline: "2027-06-15T23:59:59+02:00",
-  hero_image_url: "/images/couple/story-2.jpg",
+  hero_image_url: "/images/couple/initial-he.jpg",
   invitation_quote:
     "Aimer, ce n'est pas se regarder l'un l'autre, c'est regarder ensemble dans la même direction.",
   invitation_message:

@@ -50,11 +50,12 @@ export function DigitalInvitationCard({
               exit={{ opacity: 0, scale: 1.04 }}
               className="bg-[#420D1C] text-[#F7E3B5] rounded-[2.5rem] p-8 sm:p-14 border-4 border-[#F7E3B5]/60 shadow-2xl text-center space-y-6 relative overflow-hidden"
             >
-              <div className="w-20 h-20 rounded-full bg-[#8E303D] border-2 border-[#F7E3B5] flex items-center justify-center mx-auto shadow-lg">
-                <span className="font-script text-3xl text-[#F7E3B5]">
-                  {settings.groom_first_name.charAt(0)} &amp;{" "}
-                  {settings.bride_first_name.charAt(0)}
-                </span>
+              <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-[#F7E3B5] mx-auto shadow-lg bg-[#1C2F23]">
+                <img
+                  src="/images/couple/initial-he.jpg"
+                  alt={`Initiales ${settings.couple_display_name}`}
+                  className="w-full h-full object-cover"
+                />
               </div>
 
               <div className="space-y-2">

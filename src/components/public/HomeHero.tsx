@@ -44,25 +44,19 @@ export function HomeHero({ settings, events, guestToken }: HomeHeroProps) {
       <section className="relative overflow-hidden floral-pattern-bg py-12 sm:py-20 border-b border-[#EBC1B7]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Photographie des mariés */}
+            {/* Initiales officielles HE conçues par l'organisateur */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7 }}
               className="lg:col-span-5 flex justify-center"
             >
-              <div className="relative w-full max-w-md aspect-[4/5] rounded-[2.5rem] overflow-hidden border-4 border-[#F7E3B5] shadow-2xl bg-[#420D1C]">
+              <div className="relative w-full max-w-md aspect-[3/4] rounded-[2.5rem] overflow-hidden border-4 border-[#F7E3B5] shadow-2xl bg-[#1C2F23]">
                 <img
-                  src={getApprovedCouplePhotoUrl(settings.hero_image_url)}
-                  alt={`${settings.groom_first_name} et ${settings.bride_first_name}`}
-                  className="w-full h-full object-contain object-top"
+                  src="/images/couple/initial-he.jpg"
+                  alt={`Initiales officielles ${settings.groom_first_name} & ${settings.bride_first_name}`}
+                  className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#420D1C]/70 via-transparent to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5 text-center text-[#F7E3B5]">
-                  <p className="text-xs uppercase tracking-[0.25em] text-[#EBC1B7]">
-                    Wedding Elegance
-                  </p>
-                </div>
               </div>
             </motion.div>
 
