@@ -281,7 +281,7 @@ export async function generateInvitationPdfBuffer(
     }),
   ]);
 
-  const initialDataUri = readLocalImageDataUri("initial-he.jpg");
+  const initialDataUri = readLocalImageDataUri("initial-he-clean.jpg");
   const couplePhotoDataUri = readLocalImageDataUri("story-2.jpg");
   const civilEvent = params.events.find((e) => e.event_type === "civil");
   const religiousEvent = params.events.find((e) => e.event_type === "religious");

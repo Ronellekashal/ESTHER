@@ -57,7 +57,7 @@ export function DigitalInvitationCard({
             >
               <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-[#C59B43] mx-auto shadow-xl bg-[#1C2F23]">
                 <img
-                  src="/images/couple/initial-he.jpg"
+                  src="/images/couple/initial-he-clean.jpg"
                   alt={`Initiales ${settings.couple_display_name}`}
                   className="w-full h-full object-cover"
                 />
@@ -112,7 +112,7 @@ export function DigitalInvitationCard({
                 <div className="flex items-center justify-center gap-4 sm:gap-6">
                   <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-[#C59B43] shadow-xl bg-[#1C2F23] shrink-0">
                     <img
-                      src="/images/couple/initial-he.jpg"
+                      src="/images/couple/initial-he-clean.jpg"
                       alt={`Initiales ${settings.couple_display_name}`}
                       className="w-full h-full object-cover"
                     />
