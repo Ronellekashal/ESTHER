@@ -379,7 +379,7 @@ export async function generateInvitationPdfBuffer(
                   Ouvrir mon espace invité
                 </Link>
                 <Text style={styles.subHint}>
-                  1 confirmation pour les 3 cérémonies
+                  Confirmation de présence uniquement pour le mariage civil
                 </Text>
               </View>
 

@@ -101,8 +101,8 @@ export function RsvpForm({
         attending
           ? `Merci ${guest.full_name} ! Votre présence pour ${activeNames.length} ${
               activeNames.length > 1 ? "personnes" : "personne"
-            } aux trois cérémonies a bien été enregistrée.`
-          : `Merci ${guest.full_name} pour votre réponse. Nous regrettons votre absence et pensons bien à vous.`
+            } au mariage civil a bien été enregistrée.`
+          : `Merci ${guest.full_name} pour votre réponse. Nous regrettons votre absence au mariage civil et pensons bien à vous.`
       );
       onSuccess?.();
     } catch {
@@ -120,10 +120,10 @@ export function RsvpForm({
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-8">
           <span className="text-xs uppercase tracking-[0.2em] text-[#8E303D] font-semibold">
-            Une seule confirmation pour les trois cérémonies
+            Confirmation de présence — Mariage civil uniquement
           </span>
           <h2 className="mt-2 font-serif-title text-3xl sm:text-4xl font-bold text-[#420D1C]">
-            SEREZ-VOUS DES NÔTRES ?
+            SEREZ-VOUS DES NÔTRES AU MARIAGE CIVIL ?
           </h2>
           <p className="mt-2 text-sm text-[#420D1C]/75">
             Places attribuées pour votre invitation :{" "}

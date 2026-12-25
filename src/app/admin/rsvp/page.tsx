@@ -27,8 +27,8 @@ export default async function AdminRsvpPage() {
           Confirmations RSVP
         </h1>
         <p className="text-sm text-[#420D1C]/75">
-          Suivi des réponses uniques pour les trois cérémonies et liste des
-          participants confirmés.
+          Suivi des réponses de présence pour le mariage civil uniquement et
+          liste des participants confirmés.
         </p>
       </div>
 

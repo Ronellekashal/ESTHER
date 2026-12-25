@@ -196,9 +196,9 @@ export function HomeHero({ settings, events, guestToken }: HomeHeroProps) {
               Célébrez chaque instant avec nous
             </h2>
             <p className="mt-3 text-sm text-[#420D1C]/75">
-              Une seule confirmation de présence vaut pour l&apos;ensemble de nos
-              trois cérémonies : mariage civil, mariage religieux et soirée de
-              réception.
+              Découvrez les trois temps forts de notre union : mariage civil,
+              mariage religieux et soirée de réception. La confirmation de
+              présence (RSVP) concerne uniquement le mariage civil.
             </p>
           </div>
 

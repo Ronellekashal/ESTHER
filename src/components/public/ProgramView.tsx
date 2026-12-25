@@ -13,7 +13,10 @@ import {
 } from "lucide-react";
 import type { WeddingEvent, WeddingSettings } from "@/types/database";
 import { formatFrenchDate, formatTimeFr } from "@/lib/utils";
-import { buildGoogleMapsUrl } from "@/lib/google-maps";
+import {
+  buildGoogleMapsEmbedUrl,
+  buildGoogleMapsUrl,
+} from "@/lib/google-maps";
 import { buildGoogleCalendarUrl } from "@/lib/ics";
 import {
   CIVIL_CEREMONY_PHOTO,
@@ -30,8 +33,11 @@ export function ProgramView({ settings, events }: ProgramViewProps) {
   const religious = events.find((e) => e.event_type === "religious");
   const evening = events.find((e) => e.event_type === "evening");
   const civilMapUrl = civil ? buildGoogleMapsUrl(civil) : null;
+  const civilEmbedUrl = civil ? buildGoogleMapsEmbedUrl(civil) : null;
   const religiousMapUrl = religious ? buildGoogleMapsUrl(religious) : null;
+  const religiousEmbedUrl = religious ? buildGoogleMapsEmbedUrl(religious) : null;
   const eveningMapUrl = evening ? buildGoogleMapsUrl(evening) : null;
+  const eveningEmbedUrl = evening ? buildGoogleMapsEmbedUrl(evening) : null;
 
   return (
     <div className="floral-pattern-bg py-14 sm:py-20">
@@ -131,7 +137,7 @@ export function ProgramView({ settings, events }: ProgramViewProps) {
                       className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#626B35] text-white text-sm font-medium hover:bg-[#4c5428] transition"
                     >
                       <MapPin className="w-4 h-4" />
-                      Voir sur Google Maps
+                      Ouvrir dans Google Maps
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
@@ -146,6 +152,17 @@ export function ProgramView({ settings, events }: ProgramViewProps) {
                   </a>
                 </div>
               </div>
+              {civilEmbedUrl && (
+                <div className="mt-6 overflow-hidden rounded-2xl border border-[#EBC1B7]">
+                  <iframe
+                    title={`Carte Google Maps — ${civil.venue_name}`}
+                    src={civilEmbedUrl}
+                    className="w-full h-56 sm:h-64 border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+              )}
             </motion.section>
           )}
 
@@ -213,7 +230,7 @@ export function ProgramView({ settings, events }: ProgramViewProps) {
                       className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#420D1C] text-[#F7E3B5] text-sm font-medium hover:bg-[#8E303D] transition"
                     >
                       <MapPin className="w-4 h-4" />
-                      Voir sur Google Maps
+                      Ouvrir dans Google Maps
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
@@ -228,6 +245,17 @@ export function ProgramView({ settings, events }: ProgramViewProps) {
                   </a>
                 </div>
               </div>
+              {religiousEmbedUrl && (
+                <div className="mt-6 overflow-hidden rounded-2xl border border-[#626B35]/30">
+                  <iframe
+                    title={`Carte Google Maps — ${religious.venue_name}`}
+                    src={religiousEmbedUrl}
+                    className="w-full h-56 sm:h-64 border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+              )}
             </motion.section>
           )}
 
@@ -305,10 +333,10 @@ export function ProgramView({ settings, events }: ProgramViewProps) {
                       href={eveningMapUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-zinc-900 text-zinc-100 border border-zinc-600 text-sm font-semibold hover:bg-black transition"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#F7E3B5] text-[#420D1C] text-sm font-semibold hover:bg-white transition"
                     >
                       <MapPin className="w-4 h-4" />
-                      Voir sur Google Maps
+                      Ouvrir dans Google Maps
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
@@ -316,16 +344,149 @@ export function ProgramView({ settings, events }: ProgramViewProps) {
                     href={buildGoogleCalendarUrl(settings, evening)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-zinc-600 text-zinc-200 text-xs font-medium hover:bg-white/10 transition"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-white/30 text-white text-xs font-medium hover:bg-white/10 transition"
                   >
                     <CalendarPlus className="w-3.5 h-3.5" />
                     Google Agenda
                   </a>
                 </div>
               </div>
+              {eveningEmbedUrl && (
+                <div className="mt-6 overflow-hidden rounded-2xl border border-white/25">
+                  <iframe
+                    title={`Carte Google Maps — ${evening.venue_name}`}
+                    src={eveningEmbedUrl}
+                    className="w-full h-56 sm:h-64 border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+              )}
             </motion.section>
           )}
         </div>
+
+        {/* Guide visuel & Historique des thèmes pour faciliter la tâche aux invités */}
+        <section className="rounded-3xl bg-white border-2 border-[#EBC1B7] p-7 sm:p-10 shadow-sm space-y-8">
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="text-xs uppercase tracking-[0.25em] text-[#8E303D] font-semibold">
+              Guide vestimentaire &amp; Inspiration
+            </span>
+            <h2 className="mt-2 font-serif-title text-3xl font-bold text-[#420D1C]">
+              Historique &amp; Illustrations des Thèmes
+            </h2>
+            <p className="mt-2 text-sm text-[#420D1C]/80">
+              Pour vous aider à préparer vos tenues en toute simplicité,
+              retrouvez ci-dessous l&apos;esprit et la palette de couleurs de
+              chaque cérémonie.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Thème Civil */}
+            <div className="rounded-2xl border border-[#EBC1B7] bg-[#FFFBF7] overflow-hidden flex flex-col">
+              <img
+                src={CIVIL_CEREMONY_PHOTO}
+                alt="Illustration thème Mariage Civil"
+                className="h-44 w-full object-cover"
+              />
+              <div className="p-5 space-y-3 flex-1">
+                <h3 className="font-serif-title text-lg font-bold text-[#420D1C]">
+                  1. Mariage Civil — Floral Romantique
+                </h3>
+                <p className="text-xs text-[#420D1C]/80 leading-relaxed">
+                  Inspiré par la douceur des jardins floraux : privilégiez des
+                  tenues légères, élégantes, aux teintes bordeaux, rose poudré,
+                  rose pastel, vert olive ou ivoire.
+                </p>
+                <div className="flex items-center gap-2 pt-1">
+                  {[
+                    { hex: "#420D1C", name: "Burgundy" },
+                    { hex: "#8E303D", name: "Dusty Rose" },
+                    { hex: "#EBC1B7", name: "Baby Pink" },
+                    { hex: "#626B35", name: "Olive Green" },
+                    { hex: "#F7E3B5", name: "Ivory" },
+                  ].map((c) => (
+                    <span
+                      key={c.hex}
+                      title={c.name}
+                      className="w-6 h-6 rounded-full border border-black/15 shadow-sm"
+                      style={{ backgroundColor: c.hex }}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Thème Religieux */}
+            <div className="rounded-2xl border border-[#626B35]/30 bg-[#F9FAF4] overflow-hidden flex flex-col">
+              <img
+                src="/images/couple/story-6.jpg"
+                alt="Illustration thème Mariage Religieux"
+                className="h-44 w-full object-cover object-top"
+              />
+              <div className="p-5 space-y-3 flex-1">
+                <h3 className="font-serif-title text-lg font-bold text-[#420D1C]">
+                  2. Mariage Religieux — Sobre &amp; Solennel
+                </h3>
+                <p className="text-xs text-[#420D1C]/80 leading-relaxed">
+                  Un moment de recueillement et de grâce à l&apos;église :
+                  optez pour une tenue de cérémonie habillée, pudique et
+                  harmonieuse (tons clairs, dorés doux ou sobres).
+                </p>
+                <div className="flex items-center gap-2 pt-1">
+                  {[
+                    { hex: "#FFFDF9", name: "Blanc Ivoire" },
+                    { hex: "#F7E3B5", name: "Champagne" },
+                    { hex: "#626B35", name: "Vert Olive" },
+                    { hex: "#8E303D", name: "Bordeaux doux" },
+                  ].map((c) => (
+                    <span
+                      key={c.hex}
+                      title={c.name}
+                      className="w-6 h-6 rounded-full border border-black/15 shadow-sm"
+                      style={{ backgroundColor: c.hex }}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Thème Soirée */}
+            <div className="rounded-2xl border border-[#8E303D]/35 bg-[#FDF5F3] overflow-hidden flex flex-col">
+              <img
+                src={EVENING_CEREMONY_PHOTO}
+                alt="Illustration thème Soirée de Réception"
+                className="h-44 w-full object-cover object-top"
+              />
+              <div className="p-5 space-y-3 flex-1">
+                <h3 className="font-serif-title text-lg font-bold text-[#420D1C]">
+                  3. Soirée &amp; Réception — Chic &amp; Prestige
+                </h3>
+                <p className="text-xs text-[#420D1C]/80 leading-relaxed">
+                  Pour la grande soirée de célébration : tenue de gala ou de
+                  soirée élégante (costume, smoking ou robe habillée selon le
+                  code vestimentaire indiqué).
+                </p>
+                <div className="flex items-center gap-2 pt-1">
+                  {[
+                    { hex: "#141418", name: "Noir" },
+                    { hex: "#420D1C", name: "Bordeaux" },
+                    { hex: "#C59B43", name: "Or" },
+                    { hex: "#FFFFFF", name: "Blanc" },
+                  ].map((c) => (
+                    <span
+                      key={c.hex}
+                      title={c.name}
+                      className="w-6 h-6 rounded-full border border-black/15 shadow-sm"
+                      style={{ backgroundColor: c.hex }}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );

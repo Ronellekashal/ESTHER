@@ -54,3 +54,21 @@ export function buildGoogleMapsUrl(event: MapsEvent) {
 
   return query ? buildSearchUrl(query) : null;
 }
+
+export function buildGoogleMapsEmbedUrl(event: MapsEvent): string | null {
+  const configuredUrl = event.google_maps_url?.trim();
+  if (configuredUrl) {
+    const coordsMatch = configuredUrl.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+    if (coordsMatch) {
+      return `https://maps.google.com/maps?q=${coordsMatch[1]},${coordsMatch[2]}&z=16&output=embed`;
+    }
+  }
+
+  const query = [event.venue_name, event.address, event.city]
+    .map((part) => part?.trim())
+    .filter(Boolean)
+    .join(", ");
+
+  if (!query) return null;
+  return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=15&output=embed`;
+}
