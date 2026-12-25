@@ -100,7 +100,7 @@ ON CONFLICT (slug) DO NOTHING;
 -- Chronologie Notre Belle Histoire (6 étapes modifiables)
 INSERT INTO public.love_story (step_key, title, date_label, story_date, description, location, display_order) VALUES
   ('premiere-rencontre', 'Notre rencontre à l’ESI', 'Date à préciser', NULL, 'C’est à Lubumbashi, à la Faculté ESI de l’Université de Lubumbashi, que nos chemins se sont croisés. Cette rencontre a marqué le début de notre belle histoire.', 'Faculté ESI, Université de Lubumbashi — Lubumbashi', 1),
-  ('premier-rendez-vous', 'Notre premier rendez-vous', 'Mai 2022', '2022-05-03', 'Un dîner aux chandelles suivi d''une longue promenade le long de la Seine. Le temps s''est arrêté et nous savions déjà que ce n''était que le début.', 'Quais de Seine, Paris', 2),
+  ('premier-rendez-vous', 'Notre premier rendez-vous', 'Premier regard, premier échange', '2022-05-03', 'Autour d''un simple échange, nos cœurs se sont reconnus sans même avoir besoin de grands discours. Dès ce premier rendez-vous, nous savions que notre plus belle histoire venait de commencer.', 'Lubumbashi', 2),
   ('meilleurs-souvenirs', 'Nos meilleurs souvenirs', '2022 — 2025', '2024-08-18', 'Des voyages inoubliables, des fous rires quotidiens, des projets construits main dans la main et mille petits bonheurs partagés.', 'Côte d''Azur & Rome', 3),
   ('demande-mariage', 'Notre demande en mariage', 'Décembre 2025', '2025-12-20', 'Sous les lumières hivernales face à un panorama féerique, une question murmurée avec émotion et un « Oui ! » prononcé les larmes aux yeux.', 'Annecy', 4),
   ('fiancailles', 'Nos fiançailles', 'Printemps 2026', '2026-04-11', 'L''officialisation de notre promesse entourés de nos deux familles réunies dans la joie, la prière et la gratitude.', 'Paris', 5),
