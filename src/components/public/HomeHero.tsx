@@ -44,31 +44,26 @@ export function HomeHero({ settings, events, guestToken }: HomeHeroProps) {
       <section className="relative overflow-hidden floral-pattern-bg py-12 sm:py-20 border-b border-[#EBC1B7]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Photographie du couple + Badge Initiales officielles HE */}
+            {/* Photographie du couple + Initiales transparentes HE */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7 }}
               className="lg:col-span-5 flex justify-center"
             >
-              <div className="relative w-full max-w-md aspect-[4/5] rounded-[2.5rem] overflow-hidden border-4 border-[#F7E3B5] shadow-2xl bg-[#420D1C]">
+              <div className="relative w-full max-w-md aspect-[4/5] rounded-[2.5rem] overflow-hidden border-4 border-[#F7E3B5] shadow-2xl bg-[#FFFBF7]">
                 <img
                   src={getApprovedCouplePhotoUrl(settings.hero_image_url)}
                   alt={`${settings.groom_first_name} et ${settings.bride_first_name}`}
                   className="w-full h-full object-cover object-top"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#420D1C]/65 via-transparent to-transparent" />
-                <div className="absolute top-4 right-4 w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#C59B43] shadow-xl bg-[#1C2F23]">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#420D1C]/75 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-0 right-0 flex flex-col items-center pointer-events-none">
                   <img
-                    src="/images/couple/initial-he-clean.jpg"
-                    alt={`Initiales ${settings.groom_first_name} & ${settings.bride_first_name}`}
-                    className="w-full h-full object-cover"
+                    src="/images/couple/initial-he-transparent.png"
+                    alt="Initiales HE"
+                    className="h-14 sm:h-16 w-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
                   />
-                </div>
-                <div className="absolute bottom-5 left-5 right-5 text-center text-[#F7E3B5]">
-                  <p className="text-xs uppercase tracking-[0.25em] text-[#EBC1B7]">
-                    Wedding Elegance
-                  </p>
                 </div>
               </div>
             </motion.div>

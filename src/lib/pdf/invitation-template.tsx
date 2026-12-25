@@ -247,7 +247,8 @@ function readLocalImageDataUri(relativeFile: string): string | null {
     const filePath = path.join(process.cwd(), "public", "images", "couple", relativeFile);
     if (fs.existsSync(filePath)) {
       const buf = fs.readFileSync(filePath);
-      return `data:image/jpeg;base64,${buf.toString("base64")}`;
+      const ext = relativeFile.toLowerCase().endsWith(".png") ? "png" : "jpeg";
+      return `data:image/${ext};base64,${buf.toString("base64")}`;
     }
   } catch {
     // Ignorer si indisponible
@@ -281,8 +282,8 @@ export async function generateInvitationPdfBuffer(
     }),
   ]);
 
-  const initialDataUri = readLocalImageDataUri("initial-he-clean.jpg");
-  const couplePhotoDataUri = readLocalImageDataUri("story-2.jpg");
+  const initialDataUri = readLocalImageDataUri("initial-he-burgundy.png");
+  const couplePhotoDataUri = readLocalImageDataUri("home-couple.jpg");
   const civilEvent = params.events.find((e) => e.event_type === "civil");
   const religiousEvent = params.events.find((e) => e.event_type === "religious");
   const eveningEvent = params.events.find((e) => e.event_type === "evening");
@@ -298,23 +299,22 @@ export async function generateInvitationPdfBuffer(
       <Page size="A5" style={styles.page}>
         <View style={styles.outerFrame}>
           <View style={styles.innerFrame}>
-            {/* En-tête avec initiales officielles + photo du couple */}
+            {/* En-tête avec uniquement la photo du couple + initiales HE transparentes */}
             <View style={styles.topSection}>
-              <View style={styles.visualsRow}>
-                {initialDataUri && (
-                  <View style={styles.photoWrapper}>
-                    <Image src={initialDataUri} style={styles.couplePhoto} />
-                  </View>
-                )}
-                {couplePhotoDataUri && (
-                  <View style={styles.couplePhotoWrapper}>
-                    <Image
-                      src={couplePhotoDataUri}
-                      style={styles.couplePhoto}
-                    />
-                  </View>
-                )}
-              </View>
+              {couplePhotoDataUri && (
+                <View style={styles.couplePhotoWrapper}>
+                  <Image
+                    src={couplePhotoDataUri}
+                    style={styles.couplePhoto}
+                  />
+                </View>
+              )}
+              {initialDataUri && (
+                <Image
+                  src={initialDataUri}
+                  style={{ height: 26, width: "auto", marginVertical: 2 }}
+                />
+              )}
               <Text style={styles.eyebrow}>Invitation Officielle</Text>
               <Text style={styles.coupleNames}>
                 {params.settings.groom_first_name} &amp;{" "}
