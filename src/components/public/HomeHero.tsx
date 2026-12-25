@@ -130,63 +130,49 @@ export function HomeHero({ settings, events, guestToken }: HomeHeroProps) {
                   <CheckCircle2 className="w-4 h-4" />
                   CONFIRMER MA PRÉSENCE
                 </Link>
-                <Link
-                  href={galleryHref}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-[#8E303D]/50 text-[#8E303D] font-semibold text-sm tracking-wide hover:bg-[#8E303D] hover:text-white transition-all"
-                >
-                  <Camera className="w-4 h-4" />
-                  GALERIE &amp; TÉLÉCHARGEMENTS
-                </Link>
               </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Galerie décorative des mariés */}
-      <section className="py-14 sm:py-18 bg-[#281018] text-[#F7E3B5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <span className="text-xs uppercase tracking-[0.25em] text-[#EBC1B7]">
-                Instants précieux
-              </span>
-              <h2 className="mt-1 font-script text-4xl sm:text-5xl text-[#F7E3B5]">
-                {settings.groom_first_name} &amp; {settings.bride_first_name}
-              </h2>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-[#F7E3B5]/75 sm:text-right">
-              Quelques images de notre histoire, à retrouver dans la galerie.
-            </p>
+      {/* Aperçu épuré de quelques instants précieux */}
+      <section className="py-14 bg-[#FFFBF7] border-b border-[#EBC1B7]/40">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <span className="text-xs uppercase tracking-[0.25em] text-[#8E303D] font-semibold">
+              Instants précieux
+            </span>
+            <h2 className="mt-1 font-script text-4xl sm:text-5xl text-[#420D1C]">
+              {settings.groom_first_name} &amp; {settings.bride_first_name}
+            </h2>
           </div>
-          <div className="grid auto-rows-[190px] grid-cols-2 gap-3 sm:auto-rows-[220px] sm:gap-4 md:auto-rows-[210px] md:grid-cols-4 lg:auto-rows-[240px]">
-            {COUPLE_PHOTO_URLS.map((src, idx) => (
-              <figure
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {[
+              "/images/couple/home-couple.jpg",
+              "/images/couple/story-3.jpg",
+              "/images/couple/story-6.jpg",
+            ].map((src, idx) => (
+              <div
                 key={src}
-                className={`group flex min-h-0 flex-col overflow-hidden rounded-md border border-[#EBC1B7]/40 bg-[#120D0F] transition-colors duration-300 hover:border-[#F7E3B5] ${
-                  idx === 0 ? "md:col-span-2 md:row-span-2" : ""
-                } ${idx >= 5 ? "md:col-span-2" : ""}`}
+                className="overflow-hidden rounded-3xl border-2 border-[#EBC1B7] bg-white shadow-sm aspect-[4/5]"
               >
                 <img
                   src={src}
                   alt={`${settings.couple_display_name} — Souvenir ${idx + 1}`}
                   loading="lazy"
-                  className="min-h-0 w-full flex-1 object-contain p-2 sm:p-3"
+                  className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                 />
-                <figcaption className="flex shrink-0 items-center justify-between border-t border-white/10 px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-[#EBC1B7] sm:px-4">
-                  <span>Souvenir {String(idx + 1).padStart(2, "0")}</span>
-                  <span className="h-px w-8 bg-[#8E303D] transition-all duration-300 group-hover:w-12" />
-                </figcaption>
-              </figure>
+              </div>
             ))}
           </div>
           <div className="mt-8 text-center">
             <Link
               href={galleryHref}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#F7E3B5] px-6 py-3 text-sm font-semibold text-[#420D1C] transition hover:bg-white"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#420D1C] px-7 py-3 text-sm font-semibold text-[#F7E3B5] transition hover:bg-[#8E303D] shadow-sm"
             >
               <Camera className="h-4 w-4" />
-              Voir la galerie et télécharger les photos
+              Découvrir toute la galerie
             </Link>
           </div>
         </div>

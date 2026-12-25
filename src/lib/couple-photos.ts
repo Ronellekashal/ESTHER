@@ -1,4 +1,5 @@
 export const COUPLE_PHOTO_URLS = [
+  "/images/couple/home-couple.jpg",
   "/images/couple/story-2.jpg",
   "/images/couple/story-3.jpg",
   "/images/couple/story-4.jpg",
