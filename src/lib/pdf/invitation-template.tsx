@@ -15,7 +15,7 @@ import QRCode from "qrcode";
 import type { WeddingEvent, WeddingSettings } from "@/types/database";
 import { formatFrenchDate, formatTimeFr } from "@/lib/utils";
 
-// Format A5 vertical : 419.53 pt x 595.28 pt — 1 seule page luxueuse
+// Format A5 vertical : 419.53 pt x 595.28 pt — 1 seule page luxueuse, claire et lisible
 const styles = StyleSheet.create({
   page: {
     backgroundColor: "#FAF3EB",
@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
   outerFrame: {
     flex: 1,
     borderWidth: 1.5,
-    borderColor: "#C59B43", // Or Champagne
+    borderColor: "#C59B43",
     padding: 4,
     backgroundColor: "#FFFDF9",
   },
@@ -34,49 +34,66 @@ const styles = StyleSheet.create({
     flex: 1,
     borderWidth: 0.7,
     borderColor: "#8E303D",
-    padding: 11,
+    padding: 10,
     justifyContent: "space-between",
   },
   topSection: {
     alignItems: "center",
   },
+  visualsRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 10,
+    marginBottom: 4,
+  },
   photoWrapper: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
-    borderWidth: 2,
+    width: 62,
+    height: 62,
+    borderRadius: 31,
+    borderWidth: 1.8,
     borderColor: "#C59B43",
     overflow: "hidden",
-    marginBottom: 5,
-    backgroundColor: "#420D1C",
+    backgroundColor: "#1C2F23",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  couplePhotoWrapper: {
+    width: 62,
+    height: 62,
+    borderRadius: 31,
+    borderWidth: 1.8,
+    borderColor: "#8E303D",
+    overflow: "hidden",
+    backgroundColor: "#F7E3B5",
     alignItems: "center",
     justifyContent: "center",
   },
   couplePhoto: {
-    width: 68,
-    height: 68,
+    width: 62,
+    height: 62,
     objectFit: "cover",
   },
   eyebrow: {
     fontSize: 6.5,
-    letterSpacing: 2.5,
+    letterSpacing: 2.2,
     color: "#8E303D",
     textTransform: "uppercase",
-    marginBottom: 2,
+    marginBottom: 1,
   },
   coupleNames: {
-    fontSize: 22,
+    fontSize: 21,
     fontFamily: "Times-BoldItalic",
     color: "#420D1C",
   },
   goldDivider: {
-    width: 70,
+    width: 65,
     height: 1,
     backgroundColor: "#C59B43",
-    marginVertical: 4,
+    marginVertical: 3,
   },
   slogan: {
-    fontSize: 7.5,
+    fontSize: 7.3,
     fontFamily: "Times-Italic",
     color: "#626B35",
   },
@@ -88,7 +105,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginTop: 5,
+    marginTop: 4,
   },
   recipientLabel: {
     fontSize: 6,
@@ -113,14 +130,14 @@ const styles = StyleSheet.create({
   },
   messageBody: {
     fontSize: 7.3,
-    lineHeight: 1.35,
-    color: "#4A2530",
+    lineHeight: 1.38,
+    color: "#3A1C24",
     textAlign: "center",
     paddingHorizontal: 6,
-    marginVertical: 4,
+    marginVertical: 3,
   },
   ceremoniesWrap: {
-    gap: 4.5,
+    gap: 4,
   },
   ceremonyBox: {
     borderWidth: 0.6,
@@ -129,7 +146,7 @@ const styles = StyleSheet.create({
     borderLeftColor: "#8E303D",
     backgroundColor: "#FFF9F5",
     borderRadius: 4,
-    paddingVertical: 5,
+    paddingVertical: 4.5,
     paddingHorizontal: 8,
   },
   ceremonyBoxGreen: {
@@ -139,7 +156,7 @@ const styles = StyleSheet.create({
     borderLeftColor: "#626B35",
     backgroundColor: "#FAFBF6",
     borderRadius: 4,
-    paddingVertical: 5,
+    paddingVertical: 4.5,
     paddingHorizontal: 8,
   },
   ceremonyBoxGold: {
@@ -149,11 +166,11 @@ const styles = StyleSheet.create({
     borderLeftColor: "#420D1C",
     backgroundColor: "#FDF5E6",
     borderRadius: 4,
-    paddingVertical: 5,
+    paddingVertical: 4.5,
     paddingHorizontal: 8,
   },
   ceremonyTitle: {
-    fontSize: 8.5,
+    fontSize: 8.3,
     fontFamily: "Times-Bold",
     color: "#420D1C",
   },
@@ -164,21 +181,21 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   ceremonyPlace: {
-    fontSize: 6.8,
+    fontSize: 6.7,
     color: "#3F2A30",
     marginTop: 1,
   },
   dressCode: {
-    fontSize: 6.5,
+    fontSize: 6.3,
     fontFamily: "Helvetica-Bold",
     color: "#420D1C",
-    marginTop: 2,
+    marginTop: 1.5,
   },
   footer: {
     borderTopWidth: 0.8,
     borderTopColor: "#C59B43",
-    paddingTop: 6,
-    marginTop: 4,
+    paddingTop: 5,
+    marginTop: 3,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
@@ -188,8 +205,8 @@ const styles = StyleSheet.create({
     width: "26%",
   },
   qrImg: {
-    width: 52,
-    height: 52,
+    width: 50,
+    height: 50,
     marginBottom: 2,
   },
   qrLabel: {
@@ -208,7 +225,7 @@ const styles = StyleSheet.create({
     fontFamily: "Helvetica-Bold",
     color: "#420D1C",
     textAlign: "center",
-    marginBottom: 3,
+    marginBottom: 2.5,
   },
   linkBtn: {
     fontSize: 7,
@@ -225,17 +242,11 @@ const styles = StyleSheet.create({
   },
 });
 
-function getLocalHeroPhotoDataUri(): string | null {
+function readLocalImageDataUri(relativeFile: string): string | null {
   try {
-    const heroPath = path.join(
-      process.cwd(),
-      "public",
-      "images",
-      "couple",
-      "hero.jpg"
-    );
-    if (fs.existsSync(heroPath)) {
-      const buf = fs.readFileSync(heroPath);
+    const filePath = path.join(process.cwd(), "public", "images", "couple", relativeFile);
+    if (fs.existsSync(filePath)) {
+      const buf = fs.readFileSync(filePath);
       return `data:image/jpeg;base64,${buf.toString("base64")}`;
     }
   } catch {
@@ -270,10 +281,13 @@ export async function generateInvitationPdfBuffer(
     }),
   ]);
 
-  const heroDataUri = getLocalHeroPhotoDataUri();
+  const initialDataUri = readLocalImageDataUri("initial-he.jpg");
+  const couplePhotoDataUri = readLocalImageDataUri("story-2.jpg");
   const civilEvent = params.events.find((e) => e.event_type === "civil");
   const religiousEvent = params.events.find((e) => e.event_type === "religious");
   const eveningEvent = params.events.find((e) => e.event_type === "evening");
+
+  const personalizedMessage = `Cher(e) ${params.guestName}, ${params.settings.invitation_message}`;
 
   const doc = (
     <Document
@@ -284,13 +298,23 @@ export async function generateInvitationPdfBuffer(
       <Page size="A5" style={styles.page}>
         <View style={styles.outerFrame}>
           <View style={styles.innerFrame}>
-            {/* En-tête avec photo du couple */}
+            {/* En-tête avec initiales officielles + photo du couple */}
             <View style={styles.topSection}>
-              {heroDataUri && (
-                <View style={styles.photoWrapper}>
-                  <Image src={heroDataUri} style={styles.couplePhoto} />
-                </View>
-              )}
+              <View style={styles.visualsRow}>
+                {initialDataUri && (
+                  <View style={styles.photoWrapper}>
+                    <Image src={initialDataUri} style={styles.couplePhoto} />
+                  </View>
+                )}
+                {couplePhotoDataUri && (
+                  <View style={styles.couplePhotoWrapper}>
+                    <Image
+                      src={couplePhotoDataUri}
+                      style={styles.couplePhoto}
+                    />
+                  </View>
+                )}
+              </View>
               <Text style={styles.eyebrow}>Invitation Officielle</Text>
               <Text style={styles.coupleNames}>
                 {params.settings.groom_first_name} &amp;{" "}
@@ -312,9 +336,8 @@ export async function generateInvitationPdfBuffer(
               </Text>
             </View>
 
-            <Text style={styles.messageBody}>
-              {params.settings.invitation_message}
-            </Text>
+            {/* Message personnalisé nominatif pour le couple */}
+            <Text style={styles.messageBody}>{personalizedMessage}</Text>
 
             {/* Programme des 3 cérémonies */}
             <View style={styles.ceremoniesWrap}>
