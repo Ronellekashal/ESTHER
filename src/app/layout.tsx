@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Great_Vibes, Playfair_Display, Poppins } from "next/font/google";
+import { RomanticAudioPlayer } from "@/components/public/RomanticAudioPlayer";
 import "./globals.css";
 
 const greatVibes = Great_Vibes({
@@ -48,6 +49,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen flex flex-col antialiased selection:bg-[#8E303D] selection:text-white">
         {children}
+        <RomanticAudioPlayer />
       </body>
     </html>
   );
